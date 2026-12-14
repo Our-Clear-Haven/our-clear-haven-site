@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<title>Sources &mdash; Our Clear Haven</title>
+<meta name="description" content="Every source link from the December 13, 2026 Bend homelessness report.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ourclearhaven.org/sources.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Alfa+Slab+One&family=Ultra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="lang-toggle.js" defer></script>
+<style>
+.report-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.report-nav a{border:1px solid rgba(248,214,97,.35);color:var(--gold);border-radius:100px;padding:6px 12px;font-size:12.5px;font-weight:700;text-decoration:none}
+.report-nav a.on{background:rgba(248,214,97,.16)}
+.table-wrap{overflow-x:auto;margin-top:16px}
+.rpt{width:100%;border-collapse:collapse;font-size:14.5px}
+.rpt th,.rpt td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(248,241,233,.15);vertical-align:top}
+.rpt th{color:var(--gold);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.rpt a{color:var(--gold)}
+.verdict{font-weight:700}
+.verdict.keep,.verdict.expand{color:#6dcc96}
+.verdict.fix{color:#e8a07a}
+.verdict.replace{color:#f08080}
+.counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.count{background:#0c3355;border:1px solid rgba(248,214,97,.2);border-radius:12px;padding:14px 8px;text-align:center}
+.count b{display:block;font-family:'Ultra',serif;font-weight:400;font-size:clamp(1.2rem,2vw,1.7rem);color:var(--gold);line-height:1.1}
+.count span{display:block;margin-top:6px;font-size:12px;color:var(--cream-dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.side{background:#0c3355;border-radius:14px;padding:18px 18px 8px}
+.side h3{font-size:16px;margin-bottom:8px}
+.side.pro{border:1px solid rgba(109,204,150,.4)}
+.side.con{border:1px solid rgba(224,160,122,.4)}
+.side li,.steps li{margin:0 0 12px;color:var(--cream-dim);font-size:15px}
+.steps{list-style:none;padding:0;margin-top:12px}
+.steps li{background:#0c3355;border-radius:14px;padding:16px 18px;border:1px solid rgba(248,214,97,.18)}
+.steps strong{color:var(--cream)}
+.call{background:rgba(248,214,97,.08);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:18px 20px;margin-top:16px}
+.call p{color:var(--cream-dim);font-size:16px}
+.plain{font-size:16px;color:var(--cream-dim);max-width:68ch}
+.plain a,.call a{color:var(--gold)}
+.src-list{list-style:none;padding:0}
+.src-list li{padding:12px 0;border-bottom:1px solid rgba(248,241,233,.12)}
+.src-list a{color:var(--gold);font-weight:600}
+.src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
+@media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="nav-logo" href="index.html"><img src="logo-nav-1x.png" srcset="logo-nav-1x.png 1x, logo-nav-2x.png 2x" width="383" height="92" alt="Our Clear Haven"></a>
+    <div class="navlinks">
+      <a href="crystal-clear-app.html">Crystal Clear App</a>
+      <a href="dual-board.html" data-es="Junta Dual">Dual Board</a>
+      <a href="our-story.html" data-es="Nuestros Orígenes">Our Origins</a>
+      <a href="resources.html" data-es="Recursos">Resources</a>
+      <a href="get-help-now.html" data-es="Consigue Ayuda Ahora">Get Help Now</a>
+      <a href="resources-bend.html" data-es="Recursos en Bend">Resources in Bend</a>
+      <a href="where-the-money-goes.html" data-es="Adónde va tu dinero">Where the Money Goes</a>
+      <a href="what-works.html" data-es="Lo que funciona">What Works</a>
+      <a href="plan-for-bend.html" data-es="El plan para Bend">The Plan for Bend</a>
+      <a class="active" href="sources.html" data-es="Fuentes">Sources</a>
+      <a href="get-involved.html" data-es="Participa">Get Involved</a>
+      <a href="grande-grand.html" data-es="Club de Fundadores">Founders Club</a>
+    </div>
+    <a class="navcta" href="https://www.gofundme.com/f/build-our-clear-haven-ai-for-homeless-help" target="_blank" rel="noopener" data-es="Donar">Donate</a>
+    <button class="hamburger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <div class="mobile-menu" id="mm">
+      <a href="crystal-clear-app.html">Crystal Clear App</a>
+      <a href="dual-board.html" data-es="Junta Dual">Dual Board</a>
+      <a href="our-story.html" data-es="Nuestros Orígenes">Our Origins</a>
+      <a href="resources.html" data-es="Recursos">Resources</a>
+      <a href="get-help-now.html" data-es="Consigue Ayuda Ahora">Get Help Now</a>
+      <a href="resources-bend.html" data-es="Recursos en Bend">Resources in Bend</a>
+      <a href="where-the-money-goes.html" data-es="Adónde va tu dinero">Where the Money Goes</a>
+      <a href="what-works.html" data-es="Lo que funciona">What Works</a>
+      <a href="plan-for-bend.html" data-es="El plan para Bend">The Plan for Bend</a>
+      <a class="active" href="sources.html" data-es="Fuentes">Sources</a>
+      <a href="get-involved.html" data-es="Participa">Get Involved</a>
+      <a href="grande-grand.html" data-es="Club de Fundadores">Founders Club</a>
+      <a class="navcta" href="https://www.gofundme.com/f/build-our-clear-haven-ai-for-homeless-help" target="_blank" rel="noopener" data-es="Donar">Donate</a>
+    </div>
+  </div>
+</nav>
+<button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">&#9679; December 13, 2026 report</span>
+    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">Sources</h1>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <p class="plain">Every source link in the December 13, 2026 report.</p>
+  <ul class="src-list"><li><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">Point in Time Count shows 16% drop in Bend</a><span class="src-meta">City of Bend · May 13, 2026</span></li><li><a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Central Oregon sees a drop in homelessness</a><span class="src-meta">Oregon Capital Chronicle · Jun 30, 2026</span></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">2025 Central Oregon PIT report</a><span class="src-meta">Deschutes County</span></li><li><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">OR-503 CoC performance profile 2024</a><span class="src-meta">HUD Exchange</span></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Houselessness response audit</a><span class="src-meta">Deschutes County Internal Auditor · Oct 2026</span></li><li><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">Homeless shelter funding cliff looms</a><span class="src-meta">The Source Weekly · Jul 28, 2026</span></li><li><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">TSSA update and shelter cost figures</a><span class="src-meta">City of Bend · Jan 2026</span></li><li><a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">Bend homeless services may drop, need may not</a><span class="src-meta">The Bulletin · Jul 20, 2026</span></li><li><a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">City-supported shelters and services</a><span class="src-meta">City of Bend</span></li><li><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact points to prevention</a><span class="src-meta">NeighborImpact · May 14, 2026</span></li><li><a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">Housing budget cuts eviction prevention</a><span class="src-meta">OPB · Jun 23, 2025</span></li><li><a href="https://bendbulletin.com/2024/11/30/how-homelessness-became-a-crisis-in-central-oregon/" target="_blank" rel="noopener">How homelessness became a crisis in Central Oregon</a><span class="src-meta">The Bulletin · Nov 30, 2024</span></li><li><a href="https://ciceroinstitute.org/research/the-case-for-pay-for-value-in-federal-homelessness-funding/" target="_blank" rel="noopener">The case for pay-for-value in homelessness funding</a><span class="src-meta">Cicero Institute · Aug 31, 2026</span></li><li><a href="https://www.ucpress.edu/books/homelessness-is-a-housing-problem/" target="_blank" rel="noopener">Homelessness Is a Housing Problem</a><span class="src-meta">UC Press (Colburn and Aldern)</span></li><li><a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Homelessness Prevention Call Center lessons</a><span class="src-meta">Notre Dame LEO</span></li><li><a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Santa Clara prevention randomized trial</a><span class="src-meta">Destination: Home · Aug 2, 2023</span></li><li><a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">Inside Houston's strategy to reduce homelessness</a><span class="src-meta">CBS News · Nov 2024</span></li><li><a href="https://www.cfthouston.org/2025-pit-results" target="_blank" rel="noopener">Houston 2025 PIT results</a><span class="src-meta">Coalition for the Homeless · Sep 9, 2025</span></li><li><a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Bakersfield functional zero case study</a><span class="src-meta">Community Solutions</span></li><li><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Rockford functional zero case study</a><span class="src-meta">Community Solutions</span></li><li><a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">Finland's Housing First success and recent failures</a><span class="src-meta">The Guardian · Aug 23, 2026</span></li><li><a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">New leaders take on Utah's chronic homelessness</a><span class="src-meta">KSL / Deseret News · Feb 23, 2026</span></li><li><a href="https://ourclearhaven.org/resources.html" target="_blank" rel="noopener">Our Clear Haven Resource Vault</a><span class="src-meta">ourclearhaven.org</span></li></ul>
+</div></section>
+
+</main>
+
+<section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
+<footer>
+  <div class="wrap">
+    <p class="foot-tag">Clear Steps<br>Real Hope</p>
+    <div class="foot-social">
+      <a href="https://x.com/ourclearhaven" target="_blank" rel="noopener" aria-label="Our Clear Haven on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 4H5.6l12.1 16z"/></svg></a>
+      <span>Follow the journey &mdash; @ourclearhaven</span>
+    </div>
+    <a class="foot-email" href="mailto:contact@ourclearhaven.org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>contact@ourclearhaven.org</span></a>
+    <div class="foot-bottom">
+      <span>&copy; 2026 <span class="logo-text">Our Clear Haven</span> &middot; Bend, Oregon</span>
+      <span>Site built &amp; maintained with <a href="https://maintain.style" target="_blank" rel="noopener">mAIntAIn Style</a></span>
+    </div>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"> <img src="compass-icon.svg" alt=""></button>
+
+
+<script>
+  document.addEventListener('click', function(e){
+    var menu = document.getElementById('mm');
+    var btn = document.querySelector('.hamburger');
+    if (menu && menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.remove('open');
+  });
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 400) totop.classList.add('show'); else totop.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<title>Where the Money Goes &mdash; Our Clear Haven</title>
+<meta name="description" content="Bend and Central Oregon counts, spending, shelter costs, the county audit, and the 2027 funding cliff.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ourclearhaven.org/where-the-money-goes.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Alfa+Slab+One&family=Ultra&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="lang-toggle.js" defer></script>
+<style>
+.report-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.report-nav a{border:1px solid rgba(248,214,97,.35);color:var(--gold);border-radius:100px;padding:6px 12px;font-size:12.5px;font-weight:700;text-decoration:none}
+.report-nav a.on{background:rgba(248,214,97,.16)}
+.table-wrap{overflow-x:auto;margin-top:16px}
+.rpt{width:100%;border-collapse:collapse;font-size:14.5px}
+.rpt th,.rpt td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(248,241,233,.15);vertical-align:top}
+.rpt th{color:var(--gold);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.rpt a{color:var(--gold)}
+.verdict{font-weight:700}
+.verdict.keep,.verdict.expand{color:#6dcc96}
+.verdict.fix{color:#e8a07a}
+.verdict.replace{color:#f08080}
+.counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.count{background:#0c3355;border:1px solid rgba(248,214,97,.2);border-radius:12px;padding:14px 8px;text-align:center}
+.count b{display:block;font-family:'Ultra',serif;font-weight:400;font-size:clamp(1.2rem,2vw,1.7rem);color:var(--gold);line-height:1.1}
+.count span{display:block;margin-top:6px;font-size:12px;color:var(--cream-dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.side{background:#0c3355;border-radius:14px;padding:18px 18px 8px}
+.side h3{font-size:16px;margin-bottom:8px}
+.side.pro{border:1px solid rgba(109,204,150,.4)}
+.side.con{border:1px solid rgba(224,160,122,.4)}
+.side li,.steps li{margin:0 0 12px;color:var(--cream-dim);font-size:15px}
+.steps{list-style:none;padding:0;margin-top:12px}
+.steps li{background:#0c3355;border-radius:14px;padding:16px 18px;border:1px solid rgba(248,214,97,.18)}
+.steps strong{color:var(--cream)}
+.call{background:rgba(248,214,97,.08);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:18px 20px;margin-top:16px}
+.call p{color:var(--cream-dim);font-size:16px}
+.plain{font-size:16px;color:var(--cream-dim);max-width:68ch}
+.plain a,.call a{color:var(--gold)}
+.src-list{list-style:none;padding:0}
+.src-list li{padding:12px 0;border-bottom:1px solid rgba(248,241,233,.12)}
+.src-list a{color:var(--gold);font-weight:600}
+.src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
+@media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="nav-logo" href="index.html"><img src="logo-nav-1x.png" srcset="logo-nav-1x.png 1x, logo-nav-2x.png 2x" width="383" height="92" alt="Our Clear Haven"></a>
+    <div class="navlinks">
+      <a href="crystal-clear-app.html">Crystal Clear App</a>
+      <a href="dual-board.html" data-es="Junta Dual">Dual Board</a>
+      <a href="our-story.html" data-es="Nuestros Orígenes">Our Origins</a>
+      <a href="resources.html" data-es="Recursos">Resources</a>
+      <a href="get-help-now.html" data-es="Consigue Ayuda Ahora">Get Help Now</a>
+      <a href="resources-bend.html" data-es="Recursos en Bend">Resources in Bend</a>
+      <a class="active" href="where-the-money-goes.html" data-es="Adónde va tu dinero">Where the Money Goes</a>
+      <a href="what-works.html" data-es="Lo que funciona">What Works</a>
+      <a href="plan-for-bend.html" data-es="El plan para Bend">The Plan for Bend</a>
+      <a href="sources.html" data-es="Fuentes">Sources</a>
+      <a href="get-involved.html" data-es="Participa">Get Involved</a>
+      <a href="grande-grand.html" data-es="Club de Fundadores">Founders Club</a>
+    </div>
+    <a class="navcta" href="https://www.gofundme.com/f/build-our-clear-haven-ai-for-homeless-help" target="_blank" rel="noopener" data-es="Donar">Donate</a>
+    <button class="hamburger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <div class="mobile-menu" id="mm">
+      <a href="crystal-clear-app.html">Crystal Clear App</a>
+      <a href="dual-board.html" data-es="Junta Dual">Dual Board</a>
+      <a href="our-story.html" data-es="Nuestros Orígenes">Our Origins</a>
+      <a href="resources.html" data-es="Recursos">Resources</a>
+      <a href="get-help-now.html" data-es="Consigue Ayuda Ahora">Get Help Now</a>
+      <a href="resources-bend.html" data-es="Recursos en Bend">Resources in Bend</a>
+      <a class="active" href="where-the-money-goes.html" data-es="Adónde va tu dinero">Where the Money Goes</a>
+      <a href="what-works.html" data-es="Lo que funciona">What Works</a>
+      <a href="plan-for-bend.html" data-es="El plan para Bend">The Plan for Bend</a>
+      <a href="sources.html" data-es="Fuentes">Sources</a>
+      <a href="get-involved.html" data-es="Participa">Get Involved</a>
+      <a href="grande-grand.html" data-es="Club de Fundadores">Founders Club</a>
+      <a class="navcta" href="https://www.gofundme.com/f/build-our-clear-haven-ai-for-homeless-help" target="_blank" rel="noopener" data-es="Donar">Donate</a>
+    </div>
+  </div>
+</nav>
+<button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">&#9679; December 13, 2026 report</span>
+    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">Where the Money Goes</h1>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <div class="call"><p><strong>Homelessness here can be made rare and short, but only if the money pays for people staying housed, not for beds staying full.</strong></p>
+  <p>Bend is in a real but fragile upswing: the count fell <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">16% in 2026</a>. That gain came with a lot of one-time state money that is now running out. The best evidence says your instinct is right: fast, flexible, case-by-case cash for people about to lose housing is the cheapest and most effective tool there is. It is also the tool Oregon cut hardest in 2025 (<a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB</a>).</p></div>
+  <ul class="plain">
+    <li>Your hypothesis is partly right. It isn't a conspiracy. The funding is built to pay for activity (beds, staff, services) rather than results, and nobody is held to an outcome.</li>
+    <li>Bend has not lacked effort. It went from barely any shelter in 2021 to about 540 beds plus safe parking. What it lacks is prevention money, permanent housing and a public scoreboard.</li>
+    <li>The plan: a prevention-first front door, one real-time list of everyone who is homeless by name, contracts that pay for results, cheap bridge shelter in place of the Juniper Ridge camp, and more permanent housing.</li>
+  </ul>
+  <p class="plain">This page is the public spending record in the December 13, 2026 report. It is separate from Our Clear Haven's GoFundMe.</p>
+</div></section>
+<section class="sec-panel"><div class="wrap">
+  <div class="eyebrow">The numbers today</div>
+  <h2>People counted on one night in January</h2>
+  <p class="plain">Across Crook, Deschutes and Jefferson counties plus Warm Springs. 2021 is skipped because the unsheltered count was cancelled for COVID. Count sources: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend</a>, <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle</a>, <a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">2025 Central Oregon PIT report</a>.</p>
+  <div class="counts"><div class="count"><b>913</b><span>2020</span></div><div class="count"><b>1,359</b><span>2022</span></div><div class="count"><b>1,647</b><span>2023</span></div><div class="count"><b>1,799</b><span>2024</span></div><div class="count"><b>2,108</b><span>2025</span></div><div class="count"><b>1,706</b><span>2026</span></div></div>
+  <div class="table-wrap"><table class="rpt"><thead><tr><th>Measure</th><th>Then</th><th>Now</th></tr></thead><tbody>
+    <tr><td>People homeless in Bend</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">1,001 (2025)</a></td><td><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">838 (2026)</a></td></tr>
+    <tr><td>Unsheltered in Bend</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">545 (2025)</a></td><td><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">424 (2026)</a></td></tr>
+    <tr><td>Homeless in Deschutes County</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">about 1,040 (2025)</a></td><td><a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">864 (2026)</a></td></tr>
+    <tr><td>Shelter beds in Bend</td><td>barely any (2021)</td><td><a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">540 plus 35 safe parking spaces</a></td></tr>
+    <tr><td>Region's emergency shelter beds</td><td>242 (2020)</td><td>628 (2024)</td></tr>
+    <tr><td>Homeless for the first time, per year (region)</td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">533 (2020)</a></td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">1,390 (2024)</a></td></tr>
+    <tr><td>Leaving shelter or rehousing for a permanent home</td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">32.8% (2020)</a></td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">20.7% (2024)</a></td></tr>
+  </tbody></table></div>
+  <p class="plain" style="margin-top:18px">Who is homeless here: 84% are single adults, half have lived in Central Oregon more than 10 years, and most say money troubles were the cause. The median Deschutes County home costs about $675,000, roughly $150,000 above Oregon's median. The report states that home price and does not name a source link for it. The region's 2024 HUD report also shows <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">39.4% of people returning to homelessness within six months, up from 12.9% the year before</a>. A jump that big may be a data-quality issue, but nobody has explained it publicly.</p>
+</div></section>
+<section><div class="wrap">
+  <div class="eyebrow">Where the money goes</div>
+  <h2>What the public money pays for</h2>
+  <div class="table-wrap"><table class="rpt"><thead><tr><th>Money</th><th>Amount</th><th>What it pays for</th></tr></thead><tbody>
+    <tr><td>State shelter money to Central Oregon</td><td><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">just over $11M (year ending July 2026)</a></td><td>Shelter beds. Drops to about $10M, then about $5M from mid-2027.</td></tr>
+    <tr><td>Bend's share under the new state model</td><td><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">$10.3M</a></td><td>Aims to keep 386 beds a night. Bend has 596 shelter and safe parking beds now.</td></tr>
+    <tr><td>Deschutes County, FY2021 to FY2026</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">about $25M</a></td><td>$10.6M on county staff and services, plus $14.4M in 74 awards to 21 providers</td></tr>
+    <tr><td>Federal HUD Continuum of Care grant (region)</td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">$862,714 (2024)</a></td><td>Housing programs; nearly flat since 2020</td></tr>
+    <tr><td>City land-sale money (Feb 2026)</td><td>$1.7M</td><td>Keeps several shelters and safe parking open through June 2027</td></tr>
+    <tr><td>City case-management grants (2026)</td><td>$1.2M</td><td>Housing-focused case managers, mostly at the Juniper Ridge camp</td></tr>
+    <tr><td>Juniper Ridge camp upkeep</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$848,793 in 18 months</a></td><td>$685,505 of that was trash and cleanup</td></tr>
+  </tbody></table></div>
+  <p class="plain" style="margin-top:18px">What we can't tell you is the cost per person housed, because nobody publishes it. The county's own auditor found in October 2026 that the county had spent about $25 million without measuring results. Of 16 awards sampled, just one had a documented review and none required program-level reporting. <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Houselessness response audit</a>.</p>
+  <p class="plain">The $1.7 million land-sale line and the $1.2 million case-management line are in the report. The report does not name a source link that matches those two amounts, so they are not linked here.</p>
+  <h3 style="margin-top:28px">Monthly cost per person or space</h3>
+  <p class="plain">From the <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend's January 2026 cost figures</a>. The daily rates are multiplied by 30.4 days.</p>
+  <div class="table-wrap"><table class="rpt"><thead><tr><th>Type</th><th>Monthly</th><th>Daily</th></tr></thead><tbody>
+    <tr><td>Congregate shelter (3 meals, services)</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$2,493</a></td><td>$82 a day</td></tr>
+    <tr><td>Motel-conversion shelter</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,642</a></td><td>$54 a day</td></tr>
+    <tr><td>Safe parking space</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,400</a></td><td></td></tr>
+    <tr><td>Outdoor shelter unit</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,275</a></td><td></td></tr>
+  </tbody></table></div>
+  <p class="plain" style="margin-top:16px">Permanent supportive housing runs more than $400,000 per unit to build, plus about $17,000 a year per person for services.</p>
+</div></section>
+
+</main>
+
+<section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
+<footer>
+  <div class="wrap">
+    <p class="foot-tag">Clear Steps<br>Real Hope</p>
+    <div class="foot-social">
+      <a href="https://x.com/ourclearhaven" target="_blank" rel="noopener" aria-label="Our Clear Haven on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 4H5.6l12.1 16z"/></svg></a>
+      <span>Follow the journey &mdash; @ourclearhaven</span>
+    </div>
+    <a class="foot-email" href="mailto:contact@ourclearhaven.org"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>contact@ourclearhaven.org</span></a>
+    <div class="foot-bottom">
+      <span>&copy; 2026 <span class="logo-text">Our Clear Haven</span> &middot; Bend, Oregon</span>
+      <span>Site built &amp; maintained with <a href="https://maintain.style" target="_blank" rel="noopener">mAIntAIn Style</a></span>
+    </div>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"> <img src="compass-icon.svg" alt=""></button>
+
+
+<script>
+  document.addEventListener('click', function(e){
+    var menu = document.getElementById('mm');
+    var btn = document.querySelector('.hamburger');
+    if (menu && menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) menu.classList.remove('open');
+  });
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 400) totop.classList.add('show'); else totop.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
