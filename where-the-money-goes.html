@@ -50,6 +50,68 @@
 .src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
 @media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
 </style>
+
+<style>
+/* REQ-1214-05: Where the Money Goes. Every rule is scoped to .wm so nothing leaks to other pages. Colors copied from the live site. */
+.wm{background:#092947;color:#f8f1e9;font-family:'Segoe UI',system-ui,sans-serif;padding:24px 20px 48px}
+.wm *{box-sizing:border-box}
+.wm .wm-wrap{max-width:960px;margin:0 auto}
+.wm .wm-crisis{background:#9b2020;border-radius:10px;padding:12px 20px;margin:0 auto 18px;max-width:640px;text-align:center}
+.wm .wm-crisis-t{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:6px}
+.wm .wm-crisis-n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.wm .wm-crisis-i{display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem}
+.wm .wm-crisis-i a{color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+.wm .wm-crisis-i a:hover{text-decoration:underline}
+.wm .wm-crisis-i span{font-size:.75rem;opacity:.8}
+.wm .wm-kicker{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f8d661;margin-bottom:6px}
+.wm h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px;color:#f8f1e9;max-width:28ch}
+.wm h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25;margin:0 0 8px;color:#f8f1e9}
+.wm p{font-size:1rem;line-height:1.6;margin:0 0 12px;color:#f8f1e9}
+.wm .wm-dim{color:rgba(248,241,233,0.68)}
+.wm .wm-sec{padding:26px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.wm .wm-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wm .wm-steps span{font-size:.8rem;color:#f8f1e9;border:1px solid rgba(240,192,64,.18);border-radius:20px;padding:5px 10px;background:#123a5f}
+.wm .wm-card{background:#123a5f;border:1px solid rgba(240,192,64,.18);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.wm .wm-card h3{font-size:.96rem;font-weight:700;margin:0;line-height:1.3;color:#f8f1e9}
+.wm .wm-card p{font-size:.88rem;line-height:1.5;margin:0;color:rgba(255,255,255,.78)}
+.wm .wm-num{font-size:1.6rem;font-weight:800;color:#F0C040;line-height:1.15}
+.wm .wm-num-sm{font-size:1.15rem}
+.wm .wm-lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68)}
+.wm .wm-when{font-size:.78rem;color:rgba(248,241,233,0.68)}
+.wm .wm-grid{display:grid;gap:14px;margin-top:12px}
+.wm .wm-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wm .wm-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.wm .wm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wm .wm-amt-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.wm .wm-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 56px;align-items:center;gap:8px;padding:5px 0}
+.wm .wm-bar-track{height:16px;border-radius:4px;background:rgba(240,192,64,0.10)}
+.wm .wm-bar-fill{height:100%;border-radius:4px;background:rgba(240,192,64,0.55)}
+.wm .wm-bar-now{background:#F0C040}
+.wm .wm-bar-v{font-size:.88rem;font-weight:700;color:#F0C040;text-align:right}
+.wm .wm-src{font-size:.76rem !important;margin:4px 0 0 !important;line-height:1.5 !important}
+.wm .wm-src,.wm .wm-sources{color:rgba(248,241,233,0.68)}
+.wm a{color:#5b9bd5;text-decoration:underline}
+.wm a:hover{color:#7ab5e8}
+.wm .wm-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#041526;background:#f8d661;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.wm .wm-verdict{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 8px;border:1px solid;white-space:nowrap}
+.wm .wm-keep{color:#6dcc96;border-color:#6dcc96}
+.wm .wm-grow{color:#F0C040;border-color:#F0C040}
+.wm .wm-fix{color:#EB661E;border-color:#EB661E}
+.wm .wm-repl{color:#e8a07a;border-color:#e8a07a}
+.wm .wm-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.wm .wm-row h3{flex:1 1 220px}
+.wm .wm-side h3{color:#f8d661}
+.wm .wm-side ul{margin:0;padding:0;list-style:none}
+.wm .wm-side li{font-size:.84rem;color:#f8f1e9;line-height:1.45;padding:6px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.wm .wm-step{display:flex;gap:10px;align-items:flex-start}
+.wm .wm-step-n{flex:0 0 26px;height:26px;border-radius:13px;background:#2e6b52;color:#f8f1e9;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.wm .wm-step-w{font-size:.78rem;font-weight:700;color:#f8d661}
+.wm .wm-help{border-left:4px solid #3d8d6c}
+.wm .wm-unk h3{color:#f8d661}
+.wm .wm-foot{background:#041526;border-radius:13px;padding:20px 18px;margin-top:26px}
+.wm .wm-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
+@media(max-width:600px){.wm .wm-g2{grid-template-columns:minmax(0,1fr)}.wm{padding:20px 14px 40px}.wm .wm-crisis-n{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body>
 
@@ -91,66 +153,155 @@
 </nav>
 <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
 
-<main>
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">&#9679; December 13, 2026 report</span>
-    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">Where the Money Goes</h1>
-  </div>
+<div class="wm">
+<div class="wm-wrap">
+<div class="wm-crisis">
+<span class="wm-crisis-t">&#9888; Crisis or Emergency? Get Help Now</span>
+<div class="wm-crisis-n">
+<div class="wm-crisis-i"><a href="tel:988">988</a><span>Mental Health Crisis</span></div>
+<div class="wm-crisis-i"><a href="tel:911">911</a><span>Life Emergency</span></div>
+<div class="wm-crisis-i"><a href="tel:211">211</a><span>All Needs &middot; M&ndash;F 8&ndash;6</span></div>
+<div class="wm-crisis-i"><a href="tel:5413897021">541-389-7021</a><span>Domestic Violence</span></div>
+</div>
+</div>
+<span class="wm-kicker">Where the Money Goes</span>
+<h1>How much comes in, where it goes, and what it does.</h1>
+<p>This page follows the public money behind help for people who are homeless or close to it in Bend and Central Oregon. It uses only published reports, and every number links its source. Where something isn&#x27;t published, it says so.</p>
+<div class="wm-steps"><span>1. How much comes in</span><span>2. Where it goes</span><span>3. What it produced</span><span>4. What&#x27;s unknown</span></div>
+<section class="wm-sec">
+<h2>The short answer</h2>
+<div class="wm-card"><p>Bend&#x27;s count fell 16% in 2026. A lot of that gain came with one-time state money that is now running out. Most of the money pays for shelter beds and services, and the county&#x27;s own auditor found results were not measured. The cost per person housed is not yet public.</p><p class="wm-src">Source: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a> &middot; <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="wm-grid wm-g2">
+<div class="wm-card"><div class="wm-num">838</div><h3>People homeless in Bend, 2026</h3><span class="wm-when">Down from 1,001 in 2025</span><p class="wm-src">Source: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-num wm-num-sm">&minus;16%</div><h3>Change in Bend&#x27;s count, 2026</h3><span class="wm-when">One January night count</span><p class="wm-src">Source: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-num wm-num-sm">About $25M</div><h3>Deschutes County spending</h3><span class="wm-when">FY2021 to FY2026</span><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="wm-card"><div class="wm-num wm-num-sm">Not yet public</div><h3>Cost per person housed</h3><span class="wm-when">Nobody publishes it</span></div>
+</div>
 </section>
-
-<section><div class="wrap">
-  <div class="call"><p><strong>Homelessness here can be made rare and short, but only if the money pays for people staying housed, not for beds staying full.</strong></p>
-  <p>Bend is in a real but fragile upswing: the count fell <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">16% in 2026</a>. That gain came with a lot of one-time state money that is now running out. The best evidence says your instinct is right: fast, flexible, case-by-case cash for people about to lose housing is the cheapest and most effective tool there is. It is also the tool Oregon cut hardest in 2025 (<a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB</a>).</p></div>
-  <ul class="plain">
-    <li>Your hypothesis is partly right. It isn't a conspiracy. The funding is built to pay for activity (beds, staff, services) rather than results, and nobody is held to an outcome.</li>
-    <li>Bend has not lacked effort. It went from barely any shelter in 2021 to about 540 beds plus safe parking. What it lacks is prevention money, permanent housing and a public scoreboard.</li>
-    <li>The plan: a prevention-first front door, one real-time list of everyone who is homeless by name, contracts that pay for results, cheap bridge shelter in place of the Juniper Ridge camp, and more permanent housing.</li>
-  </ul>
-  <p class="plain">This page is the public spending record in the December 13, 2026 report. It is separate from Our Clear Haven's GoFundMe.</p>
-</div></section>
-<section class="sec-panel"><div class="wrap">
-  <div class="eyebrow">The numbers today</div>
-  <h2>People counted on one night in January</h2>
-  <p class="plain">Across Crook, Deschutes and Jefferson counties plus Warm Springs. 2021 is skipped because the unsheltered count was cancelled for COVID. Count sources: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend</a>, <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle</a>, <a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">2025 Central Oregon PIT report</a>.</p>
-  <div class="counts"><div class="count"><b>913</b><span>2020</span></div><div class="count"><b>1,359</b><span>2022</span></div><div class="count"><b>1,647</b><span>2023</span></div><div class="count"><b>1,799</b><span>2024</span></div><div class="count"><b>2,108</b><span>2025</span></div><div class="count"><b>1,706</b><span>2026</span></div></div>
-  <div class="table-wrap"><table class="rpt"><thead><tr><th>Measure</th><th>Then</th><th>Now</th></tr></thead><tbody>
-    <tr><td>People homeless in Bend</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">1,001 (2025)</a></td><td><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">838 (2026)</a></td></tr>
-    <tr><td>Unsheltered in Bend</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">545 (2025)</a></td><td><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">424 (2026)</a></td></tr>
-    <tr><td>Homeless in Deschutes County</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">about 1,040 (2025)</a></td><td><a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">864 (2026)</a></td></tr>
-    <tr><td>Shelter beds in Bend</td><td>barely any (2021)</td><td><a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">540 plus 35 safe parking spaces</a></td></tr>
-    <tr><td>Region's emergency shelter beds</td><td>242 (2020)</td><td>628 (2024)</td></tr>
-    <tr><td>Homeless for the first time, per year (region)</td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">533 (2020)</a></td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">1,390 (2024)</a></td></tr>
-    <tr><td>Leaving shelter or rehousing for a permanent home</td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">32.8% (2020)</a></td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">20.7% (2024)</a></td></tr>
-  </tbody></table></div>
-  <p class="plain" style="margin-top:18px">Who is homeless here: 84% are single adults, half have lived in Central Oregon more than 10 years, and most say money troubles were the cause. The median Deschutes County home costs about $675,000, roughly $150,000 above Oregon's median. The report states that home price and does not name a source link for it. The region's 2024 HUD report also shows <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">39.4% of people returning to homelessness within six months, up from 12.9% the year before</a>. A jump that big may be a data-quality issue, but nobody has explained it publicly.</p>
-</div></section>
-<section><div class="wrap">
-  <div class="eyebrow">Where the money goes</div>
-  <h2>What the public money pays for</h2>
-  <div class="table-wrap"><table class="rpt"><thead><tr><th>Money</th><th>Amount</th><th>What it pays for</th></tr></thead><tbody>
-    <tr><td>State shelter money to Central Oregon</td><td><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">just over $11M (year ending July 2026)</a></td><td>Shelter beds. Drops to about $10M, then about $5M from mid-2027.</td></tr>
-    <tr><td>Bend's share under the new state model</td><td><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">$10.3M</a></td><td>Aims to keep 386 beds a night. Bend has 596 shelter and safe parking beds now.</td></tr>
-    <tr><td>Deschutes County, FY2021 to FY2026</td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">about $25M</a></td><td>$10.6M on county staff and services, plus $14.4M in 74 awards to 21 providers</td></tr>
-    <tr><td>Federal HUD Continuum of Care grant (region)</td><td><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">$862,714 (2024)</a></td><td>Housing programs; nearly flat since 2020</td></tr>
-    <tr><td>City land-sale money (Feb 2026)</td><td>$1.7M</td><td>Keeps several shelters and safe parking open through June 2027</td></tr>
-    <tr><td>City case-management grants (2026)</td><td>$1.2M</td><td>Housing-focused case managers, mostly at the Juniper Ridge camp</td></tr>
-    <tr><td>Juniper Ridge camp upkeep</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$848,793 in 18 months</a></td><td>$685,505 of that was trash and cleanup</td></tr>
-  </tbody></table></div>
-  <p class="plain" style="margin-top:18px">What we can't tell you is the cost per person housed, because nobody publishes it. The county's own auditor found in October 2026 that the county had spent about $25 million without measuring results. Of 16 awards sampled, just one had a documented review and none required program-level reporting. <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Houselessness response audit</a>.</p>
-  <p class="plain">The $1.7 million land-sale line and the $1.2 million case-management line are in the report. The report does not name a source link that matches those two amounts, so they are not linked here.</p>
-  <h3 style="margin-top:28px">Monthly cost per person or space</h3>
-  <p class="plain">From the <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend's January 2026 cost figures</a>. The daily rates are multiplied by 30.4 days.</p>
-  <div class="table-wrap"><table class="rpt"><thead><tr><th>Type</th><th>Monthly</th><th>Daily</th></tr></thead><tbody>
-    <tr><td>Congregate shelter (3 meals, services)</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$2,493</a></td><td>$82 a day</td></tr>
-    <tr><td>Motel-conversion shelter</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,642</a></td><td>$54 a day</td></tr>
-    <tr><td>Safe parking space</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,400</a></td><td></td></tr>
-    <tr><td>Outdoor shelter unit</td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,275</a></td><td></td></tr>
-  </tbody></table></div>
-  <p class="plain" style="margin-top:16px">Permanent supportive housing runs more than $400,000 per unit to build, plus about $17,000 a year per person for services.</p>
-</div></section>
-
-</main>
+<section class="wm-sec">
+<h2>How many people are homeless</h2>
+<p class="wm-dim">People counted on one January night across Crook, Deschutes and Jefferson counties plus Warm Springs. The 2021 unsheltered count was cancelled for COVID.</p>
+<div class="wm-card">
+<div class="wm-bar"><span class="wm-when">2020</span><div class="wm-bar-track"><div class="wm-bar-fill" style="width:43.3%"></div></div><span class="wm-bar-v">913</span></div>
+<div class="wm-bar"><span class="wm-when">2022</span><div class="wm-bar-track"><div class="wm-bar-fill" style="width:64.5%"></div></div><span class="wm-bar-v">1,359</span></div>
+<div class="wm-bar"><span class="wm-when">2023</span><div class="wm-bar-track"><div class="wm-bar-fill" style="width:78.1%"></div></div><span class="wm-bar-v">1,647</span></div>
+<div class="wm-bar"><span class="wm-when">2024</span><div class="wm-bar-track"><div class="wm-bar-fill" style="width:85.3%"></div></div><span class="wm-bar-v">1,799</span></div>
+<div class="wm-bar"><span class="wm-when">2025</span><div class="wm-bar-track"><div class="wm-bar-fill" style="width:100.0%"></div></div><span class="wm-bar-v">2,108</span></div>
+<div class="wm-bar"><span class="wm-when">2026</span><div class="wm-bar-track"><div class="wm-bar-fill wm-bar-now" style="width:80.9%"></div></div><span class="wm-bar-v">1,706</span></div>
+<p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a> &middot; <a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">Deschutes County: 2025 Central Oregon PIT report</a> &middot; <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></p>
+</div>
+</section>
+<section class="wm-sec">
+<h2>1. How much comes in, and from where</h2>
+<p>Money comes from the state, the county, the federal government and the City of Bend. Each line below is a separate pot with its own dates, so they are not added into one total.</p>
+<div class="wm-stack">
+<div class="wm-card"><h3>State shelter money to Central Oregon</h3><div class="wm-amt-row"><span class="wm-num">Just over $11M</span><span class="wm-when">Year ending July 2026</span></div><p>Shelter beds. Expected to drop to about $10M, then about $5M from mid-2027.</p><p class="wm-src">Source: <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="wm-card"><h3>Bend&#x27;s share under the new state model</h3><div class="wm-amt-row"><span class="wm-num">$10.3M</span><span class="wm-when">New state model</span></div><p>Aims to keep 386 beds a night. Bend has 596 shelter and safe parking beds now.</p><p class="wm-src">Source: <a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p></div>
+<div class="wm-card"><h3>Deschutes County</h3><div class="wm-amt-row"><span class="wm-num">About $25M</span><span class="wm-when">FY2021 to FY2026</span></div><p>About $10.6M on internal county services, plus $14.4M in 74 awards to 21 providers.</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="wm-card"><h3>Federal HUD Continuum of Care grant (region)</h3><div class="wm-amt-row"><span class="wm-num">$862,714</span><span class="wm-when">2024</span></div><p>Housing programs. Nearly flat since 2020.</p><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+<div class="wm-card"><h3>City of Bend land-sale money</h3><div class="wm-amt-row"><span class="wm-num">$1.7M</span><span class="wm-when">February 2026</span></div><p>Keeps several shelters and safe parking open through June 2027.</p><p class="wm-src">Source: <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="wm-card"><h3>City of Bend case-management grants</h3><div class="wm-amt-row"><span class="wm-num">$1.2M</span><span class="wm-when">Houseless Services Grant Program, Jan 2026</span></div><p>Housing-focused case management; grant recipients engaged 309 clients at the Juniper Ridge camp.</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+<div class="wm-card"><h3>Juniper Ridge camp upkeep</h3><div class="wm-amt-row"><span class="wm-num">$848,793</span><span class="wm-when">FY25 plus 6 months of FY26</span></div><p>$685,505 of that was trash and cleanup. The camp closes June 30, 2027.</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+</div>
+</section>
+<section class="wm-sec">
+<h2>2. Where it goes: cost by shelter type</h2>
+<p>Monthly cost per person or space, from the City of Bend&#x27;s cost comparison for the Juniper Ridge camp.</p>
+<div class="wm-grid wm-g2">
+<div class="wm-card"><span class="wm-num">$2,500</span><h3>Congregate shelter</h3><span class="wm-when">With services, 3 meals &middot; $82 a day</span><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+<div class="wm-card"><span class="wm-num">$1,628</span><h3>Motel-conversion shelter</h3><span class="wm-when">Non-congregate &middot; $54 a day</span><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+<div class="wm-card"><span class="wm-num">$1,400</span><h3>Safe parking space</h3><span class="wm-when">Per space, per month</span><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+<div class="wm-card"><span class="wm-num">$1,275</span><h3>Outdoor shelter unit</h3><span class="wm-when">Per unit, per month</span><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+</div>
+<div class="wm-stack"><div class="wm-card"><p>Permanent supportive housing costs more than $400,000 per unit to build, plus about $17,000 a year per person for services.</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div></div>
+</section>
+<section class="wm-sec">
+<h2>3. What it produced</h2>
+<div class="wm-grid wm-g2">
+<div class="wm-card"><h3>People homeless in Bend</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>1,001 (2025)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">838 (2026)</div></div></div><p class="wm-src">Source: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></p></div>
+<div class="wm-card"><h3>Unsheltered in Bend</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>545 (2025)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">424 (2026)</div></div></div><p class="wm-src">Source: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></p></div>
+<div class="wm-card"><h3>Homeless in Deschutes County</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>About 1,040 (2025)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">864 (2026)</div></div></div><p class="wm-src">Source: <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a></p></div>
+<div class="wm-card"><h3>Shelter beds in Bend</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>Barely any overnight shelter (2021)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">540, plus 35 safe parking spaces</div></div></div><p class="wm-src">Source: <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a> &middot; <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a></p></div>
+<div class="wm-card"><h3>Region&#x27;s emergency shelter beds</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>242 (2020)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">628 (2024)</div></div></div><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+<div class="wm-card"><h3>Homeless for the first time, per year (region)</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>533 (2020)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">1,390 (2024)</div></div></div><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+<div class="wm-card"><h3>Leaving shelter or rehousing for a permanent home</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>32.8% (2020)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">20.7% (2024)</div></div></div><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+<div class="wm-card"><h3>Back to homelessness within 6 months (region)</h3><div class="wm-pair"><div><span class="wm-lbl">Then</span><p>12.9% (2023)</p></div><div><span class="wm-lbl">Now</span><div class="wm-num wm-num-sm">39.4% (2024)</div></div></div><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+</div>
+<div class="wm-stack"><div class="wm-card"><p>Prevention works here too: NeighborImpact&#x27;s rent and prevention help kept <b style="color:#F0C040">1,320 people</b> from losing housing in 2025.</p><p class="wm-src">Source: <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></p></div></div>
+<p class="wm-dim" style="margin-top:12px">Who is homeless here: 84% are single adults, half have lived in Central Oregon more than 10 years, and most say money troubles were the cause.</p>
+<p class="wm-src">Source: <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a></p>
+</section>
+<section class="wm-sec">
+<h2>4. What&#x27;s unknown or not yet measured</h2>
+<div class="wm-grid wm-g2">
+<div class="wm-card wm-unk"><h3>Cost per person housed</h3><p>Not yet public. Nobody publishes it.</p></div>
+<div class="wm-card wm-unk"><h3>Results of county awards</h3><p>Of 16 awards sampled, 1 had a documented review, and none included program-level reporting.</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="wm-card wm-unk"><h3>Return rate jump</h3><p>The jump from 12.9% to 39.4% may be a data-quality issue. Nobody has explained it publicly.</p><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+<div class="wm-card wm-unk"><h3>Prevention dollars spent locally</h3><p>Not yet public as one total for Bend or Deschutes County.</p></div>
+</div>
+<div class="wm-stack"><div class="wm-card"><p>The county&#x27;s auditor found in October 2026 that the county had spent about $25 million without measuring results. The audit asked for clearer ownership and outcome measures.</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div></div>
+</section>
+<section class="wm-sec">
+<h2>How Bend&#x27;s resources are doing</h2>
+<p>Our Clear Haven&#x27;s reading of the public record. These are assessments, not findings against any organization.</p>
+<div class="wm-grid wm-g2">
+<div class="wm-card"><div class="wm-row"><h3>Lighthouse Navigation Center (Shepherd&#x27;s House)</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Bend&#x27;s only walk-up, low-barrier shelter; 99% full in 2025</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>NeighborImpact prevention and rent help</h3><span class="wm-verdict wm-grow">Grow</span></div><p>Prevented housing loss for 1,320 people in 2025. The cheapest proven tool.</p><p class="wm-src">Source: <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Safe parking (Mountain View CD)</h3><span class="wm-verdict wm-grow">Grow</span></div><p>$1,400 a month per space; at risk from cuts</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Central Oregon Villages (outdoor units)</h3><span class="wm-verdict wm-keep">Keep</span></div><p>$1,275 a month per unit; left out of 2026 state shelter funding</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Stepping Stone Shelter (NeighborImpact)</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Private rooms; can take families if Franklin closes</p><p class="wm-src">Source: <a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Bethlehem Inn</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Shelter for adults and families with accountability rules; exploring a possible expansion in Redmond</p><p class="wm-src">Source: <a href="https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/" target="_blank" rel="noopener">KTVZ: Bethlehem Inn exploring Redmond expansion (Apr 30, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Housing Works vouchers</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Helps over 2,000 low-income households; add landlord incentives so vouchers get used</p><p class="wm-src">Source: <a href="https://housing-works.org/home/" target="_blank" rel="noopener">Housing Works</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Franklin Avenue Shelter</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>101% full, held 21 minors in May; replace family units before it closes</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Coordinated entry and data</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>Could become a real-time list of everyone by name with a public scoreboard</p></div>
+<div class="wm-card"><div class="wm-row"><h3>County grants and Houseless Response Office</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>Audit: no clear owner, no outcome measures; contracts could pay for results</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Juniper Ridge camp (Safe Stay Area)</h3><span class="wm-verdict wm-repl">Replace</span></div><p>192 people (Jan 9, 2026); $685,505 of $848,793 in upkeep was trash and cleanup; closes June 30, 2027</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="wm-card"><div class="wm-row"><h3>Scattered phone lists and websites</h3><span class="wm-verdict wm-repl">Replace</span></div><p>One front door that also takes prevention requests</p></div>
+</div>
+</section>
+<section class="wm-sec">
+<h2>What has worked elsewhere</h2>
+<div class="wm-stack">
+<div class="wm-card"><h3>Chicago: emergency cash by phone</h3><p>Callers who reached the line while funds were available were 76% less likely to be homeless six months later. A homeless spell costs about $20,548; preventing one cost about $10,300.</p><p class="wm-src">Source: <a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a></p></div>
+<div class="wm-card"><h3>Santa Clara County, CA: prevention</h3><p>Households that got flexible financial aid were 81% less likely to be homeless at 6 months and 73% less likely at 12 months. About $2.47 in benefits per $1 spent.</p><p class="wm-src">Source: <a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></p></div>
+<div class="wm-card"><h3>Houston: one coordinated system</h3><p>Homelessness fell 63% and more than 30,000 people were housed since 2012. When shelter capacity shrank in 2024, unsheltered homelessness rose 15.8% the next year.</p><p class="wm-src">Source: <a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">CBS News: Houston&#x27;s strategy (Nov 2024)</a> &middot; <a href="https://www.cfthhouston.org/2025-pit-results" target="_blank" rel="noopener">Coalition for the Homeless: Houston 2025 PIT (Sep 9, 2025)</a></p></div>
+<div class="wm-card"><h3>Bakersfield / Kern County, CA: by-name list</h3><p>Chronic homelessness dropped from 62 people to 2 in January 2020, by tracking every person by name.</p><p class="wm-src">Source: <a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Community Solutions: Bakersfield case study</a></p></div>
+<div class="wm-card"><h3>Rockford, IL: by-name list</h3><p>Functional zero for veterans in 2015 and for chronic homelessness in 2017.</p><p class="wm-src">Source: <a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></p></div>
+<div class="wm-card"><h3>Finland: national Housing First</h3><p>Homelessness fell from about 8,000 to about 3,400 between 2012 and 2023. After cuts to benefits and services it rose 20% to 4,579.</p><p class="wm-src">Source: <a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian: Finland&#x27;s Housing First (Aug 23, 2026)</a></p></div>
+<div class="wm-card"><h3>Utah: Housing First</h3><p>Claimed a 91% drop by 2015, but the gains didn&#x27;t last. Chronic homelessness rose from 906 to 1,233 in 2025.</p><p class="wm-src">Source: <a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL: Utah chronic homelessness (Feb 23, 2026)</a></p></div>
+</div>
+<p style="margin-top:12px">The pattern: prevention works, and knowing every person by name works. Housing First works when housing and support services keep going.</p>
+</section>
+<section class="wm-sec">
+<h2>Does the money follow results?</h2>
+<div class="wm-grid wm-g2">
+<div class="wm-card wm-side"><h3>What points to a gap</h3><ul><li>Funding pays for beds and salaries, not for people staying housed.</li><li>The county audit found no outcome tracking.</li><li>Oregon&#x27;s 2025 budget put about $205M into shelters and cut eviction prevention by more than $100M.</li></ul><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a> &middot; <a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB: housing budget cuts eviction prevention (Jun 23, 2025)</a></p></div>
+<div class="wm-card wm-side"><h3>What points the other way</h3><ul><li>Local federal money tied to the count is small, under $1M a year.</li><li>When Central Oregon&#x27;s count dropped 19%, the money fell by half.</li></ul><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a> &middot; <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+</div>
+<div class="wm-stack"><div class="wm-card"><p><b style="color:#F0C040">Our reading:</b> it&#x27;s a design question. Money mostly follows beds and emergencies, and no single office owns the result.</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div></div>
+</section>
+<section class="wm-sec">
+<span class="wm-tag">Our Clear Haven&#x27;s proposal, not adopted policy</span>
+<h2>Our proposal for Bend</h2>
+<div class="wm-grid wm-g2">
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">1</span><div><div class="wm-step-w">Now to March 2027</div><p>Publish one monthly scoreboard: people homeless by name, new inflow, exits to housing, returns, evictions stopped, and dollars by source and provider.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">2</span><div><div class="wm-step-w">Now to March 2027</div><p>One prevention front door: flexible help for rent, deposits, car repair or a utility bill, decided within 72 hours.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">3</span><div><div class="wm-step-w">By June 30, 2027</div><p>Close Juniper Ridge without scattering people: everyone gets a name, a case manager and a housing plan.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">4</span><div><div class="wm-step-w">2027 contracts</div><p>Pay for results: a base amount plus a bonus for each person still housed 12 months later, with results published.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">5</span><div><div class="wm-step-w">2027 to 2030</div><p>Build the way out: permanent supportive housing, more homes, and a landlord fund so vouchers get used.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">6</span><div><div class="wm-step-w">Goals</div><p>Functional zero for veterans by 2028, then chronic homelessness by 2030, and first-time homelessness cut in half from 1,390 a year.</p></div></div></div>
+</div>
+<p class="wm-dim" style="margin-top:10px">Dates and targets are Our Clear Haven&#x27;s proposals.</p>
+</section>
+<div class="wm-stack"><div class="wm-card wm-help"><p><b>Need help yourself?</b> Start with <a href="get-help-now.html">Get Help Now</a>, or find a listing in the <a href="resources.html">Resource Guide</a>.</p></div></div>
+<div class="wm-foot">
+<p><b>Espa&ntilde;ol:</b> ES pending review.</p>
+<span class="wm-lbl">Sources</span>
+<ul class="wm-sources"><li><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></li><li><a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">Deschutes County: 2025 Central Oregon PIT report</a></li><li><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></li><li><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></li><li><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></li><li><a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></li><li><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></li><li><a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB: housing budget cuts eviction prevention (Jun 23, 2025)</a></li><li><a href="https://housing-works.org/home/" target="_blank" rel="noopener">Housing Works</a></li><li><a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a></li><li><a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></li><li><a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">CBS News: Houston&#x27;s strategy (Nov 2024)</a></li><li><a href="https://www.cfthhouston.org/2025-pit-results" target="_blank" rel="noopener">Coalition for the Homeless: Houston 2025 PIT (Sep 9, 2025)</a></li><li><a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Community Solutions: Bakersfield case study</a></li><li><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></li><li><a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian: Finland&#x27;s Housing First (Aug 23, 2026)</a></li><li><a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL: Utah chronic homelessness (Feb 23, 2026)</a></li><li><a href="https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/" target="_blank" rel="noopener">KTVZ: Bethlehem Inn exploring Redmond expansion (Apr 30, 2026)</a></li></ul>
+<p class="wm-dim" style="margin-top:12px;font-size:.8rem">Last checked: Dec 2026. Figures are as published by each source on the date shown.</p>
+</div>
+</div>
+</div>
 
 <section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
 <footer>
