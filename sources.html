@@ -50,6 +50,70 @@
 .src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
 @media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
 </style>
+
+<style>
+/* REQ-1214-06. Every rule is scoped to .so so nothing leaks to other pages. Colors copied from the live site. */
+.so{background:#092947;color:#f8f1e9;font-family:'Segoe UI',system-ui,sans-serif;padding:24px 20px 48px}
+.so *{box-sizing:border-box}
+.so .so-wrap{max-width:960px;margin:0 auto}
+.so .so-crisis{background:#9b2020;border-radius:10px;padding:12px 20px;margin:0 auto 18px;max-width:640px;text-align:center}
+.so .so-crisis-t{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:6px}
+.so .so-crisis-n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.so .so-crisis-i{display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem}
+.so .so-crisis-i a{color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+.so .so-crisis-i a:hover{text-decoration:underline}
+.so .so-crisis-i span{font-size:.75rem;opacity:.8}
+.so .so-kicker{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f8d661;margin-bottom:6px}
+.so h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px;color:#f8f1e9;max-width:28ch}
+.so h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25;margin:0 0 8px;color:#f8f1e9}
+.so h3{color:#f8f1e9}
+.so p{font-size:1rem;line-height:1.6;margin:0 0 12px;color:#f8f1e9}
+.so .so-dim{color:rgba(248,241,233,0.68)}
+.so .so-sec{padding:26px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.so .so-card{background:#123a5f;border:1px solid rgba(240,192,64,.18);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.so .so-card h3{font-size:.96rem;font-weight:700;margin:0;line-height:1.3;color:#f8f1e9}
+.so .so-card p{font-size:.88rem;line-height:1.5;margin:0;color:rgba(255,255,255,.78)}
+.so .so-num{font-size:1.6rem;font-weight:800;color:#F0C040;line-height:1.15}
+.so .so-num-sm{font-size:1.15rem}
+.so .so-phone{font-size:1.15rem;font-weight:800;color:#F0C040 !important;text-decoration:none !important}
+.so .so-lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68)}
+.so .so-when{font-size:.78rem;color:rgba(248,241,233,0.68)}
+.so .so-grid{display:grid;gap:14px;margin-top:12px}
+.so .so-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.so .so-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.so .so-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.so .so-src{font-size:.76rem !important;margin:4px 0 0 !important;line-height:1.5 !important}
+.so .so-src,.so .so-sources{color:rgba(248,241,233,0.68)}
+.so a{color:#5b9bd5;text-decoration:underline}
+.so a:hover{color:#7ab5e8}
+.so .so-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#041526;background:#f8d661;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.so .so-status{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 8px;border:1px solid}
+.so .so-keep{color:#6dcc96;border-color:#6dcc96}
+.so .so-grow{color:#F0C040;border-color:#F0C040}
+.so .so-fix{color:#e8a07a;border-color:#e8a07a}
+.so .so-repl{color:#c4a8f0;border-color:#c4a8f0}
+.so .so-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.so .so-row h3{flex:1 1 220px}
+.so .so-fields{margin:4px 0 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 10px}
+.so .so-fields dt{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68);padding-top:5px;border-top:1px solid rgba(248,241,233,0.12)}
+.so .so-fields dd{margin:0;font-size:.86rem;line-height:1.45;color:#f8f1e9;padding-top:4px;border-top:1px solid rgba(248,241,233,0.12)}
+.so .so-fields dd a{color:#F0C040;font-weight:700;text-decoration:none}
+.so .so-know{border-left:3px solid #f8d661;padding:6px 10px;margin-top:4px}
+.so .so-know b{color:#f8d661}
+.so .so-side h3{color:#f8d661}
+.so .so-list{margin:0;padding:0;list-style:none}
+.so .so-list li{font-size:.88rem;color:#f8f1e9;line-height:1.45;padding:6px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.so .so-step{display:flex;gap:10px;align-items:flex-start}
+.so .so-step-n{flex:0 0 26px;height:26px;border-radius:13px;background:#2e6b52;color:#f8f1e9;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.so .so-step-w{font-size:.78rem;font-weight:700;color:#f8d661}
+.so .so-step-t{font-size:.95rem;font-weight:700;color:#f8f1e9;line-height:1.35;padding-top:3px}
+.so .so-help{border-left:4px solid #3d8d6c}
+.so .so-jump{color:#f8f1e9 !important;text-decoration:none !important}
+.so .so-foot{background:#041526;border-radius:13px;padding:20px 18px;margin-top:26px}
+.so .so-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
+.so .so-grp{font-size:.8rem;font-weight:700;color:#f8d661;margin:14px 0 0}
+@media(max-width:600px){.so .so-g2,.so .so-g3{grid-template-columns:minmax(0,1fr)}.so{padding:20px 14px 40px}.so .so-crisis-n{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body>
 
@@ -91,20 +155,84 @@
 </nav>
 <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
 
-<main>
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">&#9679; December 13, 2026 report</span>
-    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">Sources</h1>
-  </div>
-</section>
-
-<section><div class="wrap">
-  <p class="plain">Every source link in the December 13, 2026 report.</p>
-  <ul class="src-list"><li><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">Point in Time Count shows 16% drop in Bend</a><span class="src-meta">City of Bend · May 13, 2026</span></li><li><a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Central Oregon sees a drop in homelessness</a><span class="src-meta">Oregon Capital Chronicle · Jun 30, 2026</span></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">2025 Central Oregon PIT report</a><span class="src-meta">Deschutes County</span></li><li><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">OR-503 CoC performance profile 2024</a><span class="src-meta">HUD Exchange</span></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Houselessness response audit</a><span class="src-meta">Deschutes County Internal Auditor · Oct 2026</span></li><li><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">Homeless shelter funding cliff looms</a><span class="src-meta">The Source Weekly · Jul 28, 2026</span></li><li><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">TSSA update and shelter cost figures</a><span class="src-meta">City of Bend · Jan 2026</span></li><li><a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">Bend homeless services may drop, need may not</a><span class="src-meta">The Bulletin · Jul 20, 2026</span></li><li><a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">City-supported shelters and services</a><span class="src-meta">City of Bend</span></li><li><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact points to prevention</a><span class="src-meta">NeighborImpact · May 14, 2026</span></li><li><a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">Housing budget cuts eviction prevention</a><span class="src-meta">OPB · Jun 23, 2025</span></li><li><a href="https://bendbulletin.com/2024/11/30/how-homelessness-became-a-crisis-in-central-oregon/" target="_blank" rel="noopener">How homelessness became a crisis in Central Oregon</a><span class="src-meta">The Bulletin · Nov 30, 2024</span></li><li><a href="https://ciceroinstitute.org/research/the-case-for-pay-for-value-in-federal-homelessness-funding/" target="_blank" rel="noopener">The case for pay-for-value in homelessness funding</a><span class="src-meta">Cicero Institute · Aug 31, 2026</span></li><li><a href="https://www.ucpress.edu/books/homelessness-is-a-housing-problem/" target="_blank" rel="noopener">Homelessness Is a Housing Problem</a><span class="src-meta">UC Press (Colburn and Aldern)</span></li><li><a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Homelessness Prevention Call Center lessons</a><span class="src-meta">Notre Dame LEO</span></li><li><a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Santa Clara prevention randomized trial</a><span class="src-meta">Destination: Home · Aug 2, 2023</span></li><li><a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">Inside Houston's strategy to reduce homelessness</a><span class="src-meta">CBS News · Nov 2024</span></li><li><a href="https://www.cfthouston.org/2025-pit-results" target="_blank" rel="noopener">Houston 2025 PIT results</a><span class="src-meta">Coalition for the Homeless · Sep 9, 2025</span></li><li><a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Bakersfield functional zero case study</a><span class="src-meta">Community Solutions</span></li><li><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Rockford functional zero case study</a><span class="src-meta">Community Solutions</span></li><li><a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">Finland's Housing First success and recent failures</a><span class="src-meta">The Guardian · Aug 23, 2026</span></li><li><a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">New leaders take on Utah's chronic homelessness</a><span class="src-meta">KSL / Deseret News · Feb 23, 2026</span></li><li><a href="https://ourclearhaven.org/resources.html" target="_blank" rel="noopener">Our Clear Haven Resource Vault</a><span class="src-meta">ourclearhaven.org</span></li></ul>
+<div class="so">
+<div class="so-wrap">
+<div class="so-crisis">
+<span class="so-crisis-t">&#9888; Crisis or Emergency? Get Help Now</span>
+<div class="so-crisis-n">
+<div class="so-crisis-i"><a href="tel:988">988</a><span>Mental Health Crisis</span></div>
+<div class="so-crisis-i"><a href="tel:911">911</a><span>Life Emergency</span></div>
+<div class="so-crisis-i"><a href="tel:211">211</a><span>All Needs &middot; M&ndash;F 8&ndash;6</span></div>
+<div class="so-crisis-i"><a href="tel:5413897021">541-389-7021</a><span>Domestic Violence</span></div>
+</div>
+</div>
+<span class="so-kicker">Sources</span>
+<h1>Every source used on these pages.</h1>
+<p>This page lists every public source behind the numbers and listings on Get Help Now, Where the Money Goes, Bend&#x27;s Resources, What Has Worked Elsewhere and Our Plan for Bend, grouped by topic, with the date each was published where the source shows one.</p>
+<section class="so-sec"><h2>Counts of people who are homeless</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></p><p class="so-src">https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/</p></div>
+<div class="so-card"><p><a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a></p><p class="so-src">https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/</p></div>
+<div class="so-card"><p><a href="https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf" target="_blank" rel="noopener">Deschutes County: 2025 Central Oregon PIT report</a></p><p class="so-src">https://www.deschutescounty.gov/DocumentCenter/View/8696/2025-Central-Oregon-PIT-Reportpdf</p></div>
+<div class="so-card"><p><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p><p class="so-src">https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf</p></div>
+<div class="so-card"><p><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></p><p class="so-src">https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/</p></div>
 </div></section>
-
-</main>
+<section class="so-sec"><h2>Spending, costs and audits</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p><p class="so-src">https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf</p></div>
+<div class="so-card"><p><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p><p class="so-src">https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/</p></div>
+<div class="so-card"><p><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p><p class="so-src">https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf</p></div>
+<div class="so-card"><p><a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p><p class="so-src">https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/</p></div>
+<div class="so-card"><p><a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB: housing budget cuts eviction prevention (Jun 23, 2025)</a></p><p class="so-src">https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/</p></div>
+</div></section>
+<section class="so-sec"><h2>City shelter information</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">City of Bend: city-supported shelters and services</a></p><p class="so-src">https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services</p></div>
+</div></section>
+<section class="so-sec"><h2>What has worked elsewhere</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a></p><p class="so-src">https://leo.nd.edu/news/homeless-prevention-call-center/</p></div>
+<div class="so-card"><p><a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></p><p class="so-src">https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/</p></div>
+<div class="so-card"><p><a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">CBS News: Houston's strategy (Nov 2024)</a></p><p class="so-src">https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/</p></div>
+<div class="so-card"><p><a href="https://www.cfthhouston.org/2025-pit-results" target="_blank" rel="noopener">Coalition for the Homeless: Houston 2025 PIT (Sep 9, 2025)</a></p><p class="so-src">https://www.cfthhouston.org/2025-pit-results</p></div>
+<div class="so-card"><p><a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Community Solutions: Bakersfield case study</a></p><p class="so-src">https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/</p></div>
+<div class="so-card"><p><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></p><p class="so-src">https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/</p></div>
+<div class="so-card"><p><a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian: Finland's Housing First (Aug 23, 2026)</a></p><p class="so-src">https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures</p></div>
+<div class="so-card"><p><a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL: Utah chronic homelessness (Feb 23, 2026)</a></p><p class="so-src">https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis</p></div>
+</div></section>
+<section class="so-sec"><h2>Shelters and programs</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://shepherdshouseministries.org/bend-lighthouse-navigation-center" target="_blank" rel="noopener">Shepherd's House: Lighthouse</a></p><p class="so-src">https://shepherdshouseministries.org/bend-lighthouse-navigation-center</p></div>
+<div class="so-card"><p><a href="https://bethleheminn.org/get-help/" target="_blank" rel="noopener">Bethlehem Inn: get help</a></p><p class="so-src">https://bethleheminn.org/get-help/</p></div>
+<div class="so-card"><p><a href="https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/" target="_blank" rel="noopener">KTVZ: Bethlehem Inn exploring Redmond expansion (Apr 30, 2026)</a></p><p class="so-src">https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/</p></div>
+<div class="so-card"><p><a href="https://www.mvcdoregon.org/safe-parking" target="_blank" rel="noopener">Mountain View Community Development: safe parking</a></p><p class="so-src">https://www.mvcdoregon.org/safe-parking</p></div>
+<div class="so-card"><p><a href="https://housing-works.org/home/" target="_blank" rel="noopener">Housing Works</a></p><p class="so-src">https://housing-works.org/home/</p></div>
+<div class="so-card"><p><a href="https://www.covo-us.org/" target="_blank" rel="noopener">COVO</a></p><p class="so-src">https://www.covo-us.org/</p></div>
+<div class="so-card"><p><a href="https://www.thrivecentraloregon.org/drop-in-schedule" target="_blank" rel="noopener">Thrive Central Oregon: drop-in</a></p><p class="so-src">https://www.thrivecentraloregon.org/drop-in-schedule</p></div>
+<div class="so-card"><p><a href="https://www.saving-grace.org/contact" target="_blank" rel="noopener">Saving Grace: contact</a></p><p class="so-src">https://www.saving-grace.org/contact</p></div>
+<div class="so-card"><p><a href="https://www.deschutes.org/1027/Crisis-Services" target="_blank" rel="noopener">Deschutes County: crisis services</a></p><p class="so-src">https://www.deschutes.org/1027/Crisis-Services</p></div>
+</div></section>
+<section class="so-sec"><h2>Rent help, legal help and bills</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://www.neighborimpact.org/get-help/get-housed/rent-assistance-programs/" target="_blank" rel="noopener">NeighborImpact: rent assistance</a></p><p class="so-src">https://www.neighborimpact.org/get-help/get-housed/rent-assistance-programs/</p></div>
+<div class="so-card"><p><a href="https://www.neighborimpact.org/get-help/get-housed/central-oregons-coordinated-entry-system-ces/" target="_blank" rel="noopener">NeighborImpact: Coordinated Entry</a></p><p class="so-src">https://www.neighborimpact.org/get-help/get-housed/central-oregons-coordinated-entry-system-ces/</p></div>
+<div class="so-card"><p><a href="https://www.neighborimpact.org/get-help/help-with-bills/energy-utility-assistance/" target="_blank" rel="noopener">NeighborImpact: energy help</a></p><p class="so-src">https://www.neighborimpact.org/get-help/help-with-bills/energy-utility-assistance/</p></div>
+<div class="so-card"><p><a href="https://oregonlawcenter.org/eviction-defense-project/" target="_blank" rel="noopener">Oregon Law Center: Eviction Defense Project</a></p><p class="so-src">https://oregonlawcenter.org/eviction-defense-project/</p></div>
+<div class="so-card"><p><a href="https://lasoregon.org/locations/central-oregon-regional-office/" target="_blank" rel="noopener">Legal Aid Services of Oregon, Bend</a></p><p class="so-src">https://lasoregon.org/locations/central-oregon-regional-office/</p></div>
+<div class="so-card"><p><a href="https://pplfirst.com/programs/oregon/or-eprr/" target="_blank" rel="noopener">Oregon EPRR (PPL for OHCS)</a></p><p class="so-src">https://pplfirst.com/programs/oregon/or-eprr/</p></div>
+<div class="so-card"><p><a href="https://oregonlawhelp.org/topics/housing/rental-housing/evictions-termination-notices-and-landlord-lockouts/termination-notices/types-termination-notices/cause-termination-notices" target="_blank" rel="noopener">Oregon Law Help: termination notices</a></p><p class="so-src">https://oregonlawhelp.org/topics/housing/rental-housing/evictions-termination-notices-and-landlord-lockouts/termination-notices/types-termination-notices/cause-termination-notices</p></div>
+<div class="so-card"><p><a href="https://oregonlawhelp.org/topics/housing/rental-housing/evictions-termination-notices-and-landlord-lockouts/illegal-evictions" target="_blank" rel="noopener">Oregon Law Help: illegal evictions</a></p><p class="so-src">https://oregonlawhelp.org/topics/housing/rental-housing/evictions-termination-notices-and-landlord-lockouts/illegal-evictions</p></div>
+<div class="so-card"><p><a href="https://fhco.org/wp-content/uploads/2022/08/Assistance-Animal-Brochure_2025.pdf" target="_blank" rel="noopener">Fair Housing Council of Oregon: assistance animals</a></p><p class="so-src">https://fhco.org/wp-content/uploads/2022/08/Assistance-Animal-Brochure_2025.pdf</p></div>
+<div class="so-card"><p><a href="https://oregon.public.law/rules/oar_860-021-0410" target="_blank" rel="noopener">Oregon rule OAR 860-021-0410 (medical certificate)</a></p><p class="so-src">https://oregon.public.law/rules/oar_860-021-0410</p></div>
+<div class="so-card"><p><a href="https://housing-works.org/contact2/" target="_blank" rel="noopener">Housing Works: contact</a></p><p class="so-src">https://housing-works.org/contact2/</p></div>
+<div class="so-card"><p><a href="https://housing-works.org/vouchers/frequently-asked-questions/" target="_blank" rel="noopener">Housing Works: voucher FAQ</a></p><p class="so-src">https://housing-works.org/vouchers/frequently-asked-questions/</p></div>
+</div></section>
+<section class="so-sec"><h2>Crisis lines</h2><div class="so-stack">
+<div class="so-card"><p><a href="https://988lifeline.org/" target="_blank" rel="noopener">988 Lifeline</a></p><p class="so-src">https://988lifeline.org/</p></div>
+</div></section>
+<div class="so-stack"><div class="so-card so-help"><p><b>Other pages:</b> <a href="get-help-now.html">Get Help Now</a> &middot; <a href="resources.html">Resource Guide</a> &middot; <a href="where-the-money-goes.html">Where the Money Goes</a> &middot; <a href="resources-bend.html">Bend's Resources</a> &middot; <a href="what-works.html">What Has Worked Elsewhere</a> &middot; <a href="plan-for-bend.html">Our Plan for Bend</a></p></div></div>
+<div class="so-foot">
+<p><b>Espa&ntilde;ol:</b> ES pending review.</p>
+<span class="so-lbl">Sources</span>
+<p class="so-sources">All 41 sources are listed above, grouped by topic.</p>
+<p class="so-dim" style="margin-top:12px;font-size:.8rem">Last checked: Dec 2026. Figures are as published by each source on the date shown. Hours and programs change, so call ahead.</p>
+</div>
+</div>
+</div>
 
 <section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
 <footer>

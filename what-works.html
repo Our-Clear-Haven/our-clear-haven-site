@@ -50,6 +50,70 @@
 .src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
 @media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
 </style>
+
+<style>
+/* REQ-1214-06. Every rule is scoped to .ww so nothing leaks to other pages. Colors copied from the live site. */
+.ww{background:#092947;color:#f8f1e9;font-family:'Segoe UI',system-ui,sans-serif;padding:24px 20px 48px}
+.ww *{box-sizing:border-box}
+.ww .ww-wrap{max-width:960px;margin:0 auto}
+.ww .ww-crisis{background:#9b2020;border-radius:10px;padding:12px 20px;margin:0 auto 18px;max-width:640px;text-align:center}
+.ww .ww-crisis-t{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:6px}
+.ww .ww-crisis-n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.ww .ww-crisis-i{display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem}
+.ww .ww-crisis-i a{color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+.ww .ww-crisis-i a:hover{text-decoration:underline}
+.ww .ww-crisis-i span{font-size:.75rem;opacity:.8}
+.ww .ww-kicker{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f8d661;margin-bottom:6px}
+.ww h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px;color:#f8f1e9;max-width:28ch}
+.ww h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25;margin:0 0 8px;color:#f8f1e9}
+.ww h3{color:#f8f1e9}
+.ww p{font-size:1rem;line-height:1.6;margin:0 0 12px;color:#f8f1e9}
+.ww .ww-dim{color:rgba(248,241,233,0.68)}
+.ww .ww-sec{padding:26px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.ww .ww-card{background:#123a5f;border:1px solid rgba(240,192,64,.18);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ww .ww-card h3{font-size:.96rem;font-weight:700;margin:0;line-height:1.3;color:#f8f1e9}
+.ww .ww-card p{font-size:.88rem;line-height:1.5;margin:0;color:rgba(255,255,255,.78)}
+.ww .ww-num{font-size:1.6rem;font-weight:800;color:#F0C040;line-height:1.15}
+.ww .ww-num-sm{font-size:1.15rem}
+.ww .ww-phone{font-size:1.15rem;font-weight:800;color:#F0C040 !important;text-decoration:none !important}
+.ww .ww-lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68)}
+.ww .ww-when{font-size:.78rem;color:rgba(248,241,233,0.68)}
+.ww .ww-grid{display:grid;gap:14px;margin-top:12px}
+.ww .ww-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ww .ww-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ww .ww-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.ww .ww-src{font-size:.76rem !important;margin:4px 0 0 !important;line-height:1.5 !important}
+.ww .ww-src,.ww .ww-sources{color:rgba(248,241,233,0.68)}
+.ww a{color:#5b9bd5;text-decoration:underline}
+.ww a:hover{color:#7ab5e8}
+.ww .ww-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#041526;background:#f8d661;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.ww .ww-status{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 8px;border:1px solid}
+.ww .ww-keep{color:#6dcc96;border-color:#6dcc96}
+.ww .ww-grow{color:#F0C040;border-color:#F0C040}
+.ww .ww-fix{color:#e8a07a;border-color:#e8a07a}
+.ww .ww-repl{color:#c4a8f0;border-color:#c4a8f0}
+.ww .ww-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.ww .ww-row h3{flex:1 1 220px}
+.ww .ww-fields{margin:4px 0 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 10px}
+.ww .ww-fields dt{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68);padding-top:5px;border-top:1px solid rgba(248,241,233,0.12)}
+.ww .ww-fields dd{margin:0;font-size:.86rem;line-height:1.45;color:#f8f1e9;padding-top:4px;border-top:1px solid rgba(248,241,233,0.12)}
+.ww .ww-fields dd a{color:#F0C040;font-weight:700;text-decoration:none}
+.ww .ww-know{border-left:3px solid #f8d661;padding:6px 10px;margin-top:4px}
+.ww .ww-know b{color:#f8d661}
+.ww .ww-side h3{color:#f8d661}
+.ww .ww-list{margin:0;padding:0;list-style:none}
+.ww .ww-list li{font-size:.88rem;color:#f8f1e9;line-height:1.45;padding:6px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.ww .ww-step{display:flex;gap:10px;align-items:flex-start}
+.ww .ww-step-n{flex:0 0 26px;height:26px;border-radius:13px;background:#2e6b52;color:#f8f1e9;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.ww .ww-step-w{font-size:.78rem;font-weight:700;color:#f8d661}
+.ww .ww-step-t{font-size:.95rem;font-weight:700;color:#f8f1e9;line-height:1.35;padding-top:3px}
+.ww .ww-help{border-left:4px solid #3d8d6c}
+.ww .ww-jump{color:#f8f1e9 !important;text-decoration:none !important}
+.ww .ww-foot{background:#041526;border-radius:13px;padding:20px 18px;margin-top:26px}
+.ww .ww-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
+.ww .ww-grp{font-size:.8rem;font-weight:700;color:#f8d661;margin:14px 0 0}
+@media(max-width:600px){.ww .ww-g2,.ww .ww-g3{grid-template-columns:minmax(0,1fr)}.ww{padding:20px 14px 40px}.ww .ww-crisis-n{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body>
 
@@ -91,40 +155,44 @@
 </nav>
 <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
 
-<main>
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">&#9679; December 13, 2026 report</span>
-    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">What Works</h1>
-  </div>
-</section>
-
-<section><div class="wrap">
-  <div class="eyebrow">What has worked elsewhere</div>
-  <ul class="steps"><li><strong>Chicago: emergency cash by phone</strong> <span class="verdict">Prevention</span><br>Callers who reached the line while funds were available were 76% less likely to be homeless six months later. A homeless spell costs about $20,548; preventing one cost about $10,300. <a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO</a>.</li><li><strong>Santa Clara County, CA: prevention system</strong> <span class="verdict">Prevention</span><br>Randomized trial: households that got flexible financial aid were 81% less likely to be homeless at 6 months and 73% less likely at 12 months. About $2.47 in benefits per $1 spent. <a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home</a>.</li><li><strong>Houston: one coordinated system, Housing First</strong> <span class="verdict">Mostly worked</span><br>Homelessness fell 63% and more than 30,000 people were housed since 2012. When shelter capacity shrank in 2024, unsheltered homelessness rose 15.8% the next year. <a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">CBS News</a>. <a href="https://www.cfthouston.org/2025-pit-results" target="_blank" rel="noopener">Houston 2025 PIT results</a>.</li><li><strong>Bakersfield / Kern County, CA: by-name list</strong> <span class="verdict">Worked</span><br>Chronic homelessness dropped from 62 people to 2 in January 2020, reaching functional zero by tracking every person by name. <a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Community Solutions</a>.</li><li><strong>Rockford, IL: by-name list</strong> <span class="verdict">Worked</span><br>Functional zero for veterans in 2015 and for chronic homelessness in 2017, the first U.S. community to do both. <a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions</a>.</li><li><strong>Finland: national Housing First</strong> <span class="verdict">Worked, then slipped</span><br>Homelessness fell from about 8,000 to about 3,400 between 2012 and 2023. After cuts to benefits and services it rose 20% to 4,579. <a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian</a>.</li><li><strong>Utah: Housing First for chronic homelessness</strong> <span class="verdict">Didn't last</span><br>It claimed a 91% drop by 2015, but the gains didn't last. Chronic homelessness rose from 906 to 1,233 in 2025, a record. <a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL / Deseret News</a>.</li></ul>
-  <p class="plain" style="margin-top:16px">The pattern: prevention works, and knowing every person by name works. Housing First works only if housing supply and support services keep going. Wins vanish when the money stops.</p>
+<div class="ww">
+<div class="ww-wrap">
+<div class="ww-crisis">
+<span class="ww-crisis-t">&#9888; Crisis or Emergency? Get Help Now</span>
+<div class="ww-crisis-n">
+<div class="ww-crisis-i"><a href="tel:988">988</a><span>Mental Health Crisis</span></div>
+<div class="ww-crisis-i"><a href="tel:911">911</a><span>Life Emergency</span></div>
+<div class="ww-crisis-i"><a href="tel:211">211</a><span>All Needs &middot; M&ndash;F 8&ndash;6</span></div>
+<div class="ww-crisis-i"><a href="tel:5413897021">541-389-7021</a><span>Domestic Violence</span></div>
+</div>
+</div>
+<span class="ww-kicker">What Has Worked Elsewhere</span>
+<h1>What other cities and countries did, and what Bend can learn.</h1>
+<p>This page shows seven places that tried to reduce homelessness: what they did, what happened, and where it went wrong. Each one links its source.</p>
+<div class="ww-stack">
+<div class="ww-card"><div class="ww-row"><h3>Chicago: emergency cash by phone</h3><span class="ww-status ww-keep">Worked</span></div><p>Callers who reached the line while funds were available were 76% less likely to be homeless six months later. A homeless spell costs about $20,548; preventing one cost about $10,300.</p><p><b style="color:#f8d661">Lesson for Bend:</b> Help people at the first missed rent, through one phone line that can pay for rent, a deposit or a bill.</p><p class="ww-src">Source: <a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a></p></div>
+<div class="ww-card"><div class="ww-row"><h3>Santa Clara County, CA: prevention</h3><span class="ww-status ww-keep">Worked</span></div><p>Households that got flexible financial aid were 81% less likely to be homeless at 6 months and 73% less likely at 12 months. About $2.47 in benefits per $1 spent.</p><p><b style="color:#f8d661">Lesson for Bend:</b> Flexible money, sized to what each household needs, kept people housed for at least a year.</p><p class="ww-src">Source: <a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></p></div>
+<div class="ww-card"><div class="ww-row"><h3>Houston: one coordinated system</h3><span class="ww-status ww-keep">Mostly worked</span></div><p>Homelessness fell 63% and more than 30,000 people were housed since 2012. When shelter capacity shrank in 2024, unsheltered homelessness rose 15.8% the next year.</p><p><b style="color:#f8d661">Lesson for Bend:</b> Put every agency under one plan. Cutting shelter beds before people have housing pushes more people onto the street.</p><p class="ww-src">Source: <a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">CBS News: Houston's strategy (Nov 2024)</a> &middot; <a href="https://www.cfthhouston.org/2025-pit-results" target="_blank" rel="noopener">Coalition for the Homeless: Houston 2025 PIT (Sep 9, 2025)</a></p></div>
+<div class="ww-card"><div class="ww-row"><h3>Bakersfield / Kern County, CA: by-name list</h3><span class="ww-status ww-keep">Worked</span></div><p>Chronic homelessness dropped from 62 people to 2 in January 2020, by tracking every person by name.</p><p><b style="color:#f8d661">Lesson for Bend:</b> Keep one up-to-date list of every person who is homeless, by name, and work through it.</p><p class="ww-src">Source: <a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Community Solutions: Bakersfield case study</a></p></div>
+<div class="ww-card"><div class="ww-row"><h3>Rockford, IL: by-name list</h3><span class="ww-status ww-keep">Worked</span></div><p>Functional zero for veterans in 2015 and for chronic homelessness in 2017.</p><p><b style="color:#f8d661">Lesson for Bend:</b> A by-name list helped one city bring both veteran and chronic homelessness down to nearly none.</p><p class="ww-src">Source: <a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></p></div>
+<div class="ww-card"><div class="ww-row"><h3>Finland: national Housing First</h3><span class="ww-status ww-fix">Worked, then slipped</span></div><p>Homelessness fell from about 8,000 to about 3,400 between 2012 and 2023. After cuts to benefits and services it rose 20% to 4,579.</p><p><b style="color:#f8d661">Lesson for Bend:</b> Housing First worked for years, but the gains went backward after cuts to benefits and services.</p><p class="ww-src">Source: <a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian: Finland's Housing First (Aug 23, 2026)</a></p></div>
+<div class="ww-card"><div class="ww-row"><h3>Utah: Housing First</h3><span class="ww-status ww-fix">Didn't last</span></div><p>Claimed a 91% drop by 2015, but the gains didn't last. Chronic homelessness rose from 906 to 1,233 in 2025.</p><p><b style="color:#f8d661">Lesson for Bend:</b> Early success did not last. Housing and support have to keep going.</p><p class="ww-src">Source: <a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL: Utah chronic homelessness (Feb 23, 2026)</a></p></div>
+</div>
+<section class="ww-sec"><h2>What Bend can learn</h2><div class="ww-grid ww-g2">
+<div class="ww-card ww-side"><h3>Prevention works.</h3><p>Chicago and Santa Clara both found that fast, flexible help before someone loses housing kept most people housed.</p></div>
+<div class="ww-card ww-side"><h3>Knowing every person by name works.</h3><p>Bakersfield and Rockford used one up-to-date list of every person who is homeless, by name.</p></div>
+<div class="ww-card ww-side"><h3>One plan across agencies works.</h3><p>Houston housed more than 30,000 people since 2012 with one coordinated system.</p></div>
+<div class="ww-card ww-side"><h3>Gains are lost when support is cut.</h3><p>Finland's homelessness rose after cuts to benefits and services, and Utah's early gains did not last. Houston's unsheltered count rose after shelter beds were cut.</p></div>
 </div></section>
-<section class="sec-panel"><div class="wrap">
-  <div class="eyebrow">Is the system built to keep the money coming?</div>
-  <p class="plain">Short answer: there is no evidence of a plan to keep people homeless. There is strong evidence that the system rewards activity rather than ending the problem. Here is how both sides of your hypothesis hold up.</p>
-  <div class="two">
-    <div class="side pro"><h3>What supports your view</h3><ul>
-      <li>Nationally, revenue at 1,458 HUD-funded nonprofits grew 124% from 2013 to 2024, while the homeless count grew 31% (<a href="https://ciceroinstitute.org/research/the-case-for-pay-for-value-in-federal-homelessness-funding/" target="_blank" rel="noopener">Cicero Institute, a conservative think tank</a>).</li>
-      <li>Funding pays for inputs like beds and salaries, not for people staying housed. Even HUD's 2026 grant rules now score outcomes and make 40% of renewal money competitive. The report states the 40% line and does not name a separate source link for it.</li>
-      <li>Locally, the county auditor found no outcome tracking. Planning documents repeated the same problems cycle after cycle without fixing them. <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Houselessness response audit</a>.</li>
-      <li>Oregon's 2025 budget put about $205M into shelters but cut eviction prevention by more than $100M. The governor asked for $173M for prevention and got $33.6M. <a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB</a>.</li>
-    </ul></div>
-    <div class="side con"><h3>What cuts against it</h3><ul>
-      <li>Here, the federal money tied to the count is small, under $1M a year. Most of the money was one-time state emergency money.</li>
-      <li>When Central Oregon's count dropped <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">19%</a>, the money did not grow. It is falling by half, the opposite of an incentive to keep numbers high. <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">Funding cliff</a>.</li>
-      <li>Homelessness tracks housing costs. Research by Colburn and Aldern finds rents and vacancy explain city-to-city differences better than drugs, mental illness or local generosity. <a href="https://www.ucpress.edu/books/homelessness-is-a-housing-problem/" target="_blank" rel="noopener">Homelessness Is a Housing Problem</a>.</li>
-      <li>Most local providers are underfunded and running out of money, not growing rich.</li>
-    </ul></div>
-  </div>
-  <div class="call"><p><strong>Verdict:</strong> It's a design problem more than a scheme. Money follows beds and emergencies, and no one owns the result. Your end state, case-by-case help that keeps people housed, is exactly what the best research supports.</p></div>
-</div></section>
-
-</main>
+<div class="ww-stack"><div class="ww-card ww-help"><p><b>Other pages:</b> <a href="get-help-now.html">Get Help Now</a> &middot; <a href="resources.html">Resource Guide</a> &middot; <a href="where-the-money-goes.html">Where the Money Goes</a> &middot; <a href="resources-bend.html">Bend's Resources</a> &middot; <a href="plan-for-bend.html">Our Plan for Bend</a> &middot; <a href="sources.html">Sources</a></p></div></div>
+<div class="ww-foot">
+<p><b>Espa&ntilde;ol:</b> ES pending review.</p>
+<span class="ww-lbl">Sources</span>
+<ul class="ww-sources"><li><a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a></li><li><a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></li><li><a href="https://www.cbsnews.com/news/how-houston-successfully-reduced-homelessness/" target="_blank" rel="noopener">CBS News: Houston's strategy (Nov 2024)</a></li><li><a href="https://www.cfthhouston.org/2025-pit-results" target="_blank" rel="noopener">Coalition for the Homeless: Houston 2025 PIT (Sep 9, 2025)</a></li><li><a href="https://community.solutions/case-studies/bakersfield-and-kern-county-california-functional-zero-case-study/" target="_blank" rel="noopener">Community Solutions: Bakersfield case study</a></li><li><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></li><li><a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian: Finland's Housing First (Aug 23, 2026)</a></li><li><a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL: Utah chronic homelessness (Feb 23, 2026)</a></li></ul>
+<p class="ww-dim" style="margin-top:12px;font-size:.8rem">Last checked: Dec 2026. Figures are as published by each source on the date shown. Hours and programs change, so call ahead.</p>
+</div>
+</div>
+</div>
 
 <section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
 <footer>

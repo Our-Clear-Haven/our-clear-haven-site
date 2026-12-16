@@ -112,6 +112,68 @@
 .wm .wm-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
 @media(max-width:600px){.wm .wm-g2{grid-template-columns:minmax(0,1fr)}.wm{padding:20px 14px 40px}.wm .wm-crisis-n{flex-direction:column;gap:8px}}
 </style>
+
+<style>
+/* REQ-1214-05: Where the Money Goes. Every rule is scoped to .wm so nothing leaks to other pages. Colors copied from the live site. */
+.wm{background:#092947;color:#f8f1e9;font-family:'Segoe UI',system-ui,sans-serif;padding:24px 20px 48px}
+.wm *{box-sizing:border-box}
+.wm .wm-wrap{max-width:960px;margin:0 auto}
+.wm .wm-crisis{background:#9b2020;border-radius:10px;padding:12px 20px;margin:0 auto 18px;max-width:640px;text-align:center}
+.wm .wm-crisis-t{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:6px}
+.wm .wm-crisis-n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.wm .wm-crisis-i{display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem}
+.wm .wm-crisis-i a{color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+.wm .wm-crisis-i a:hover{text-decoration:underline}
+.wm .wm-crisis-i span{font-size:.75rem;opacity:.8}
+.wm .wm-kicker{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f8d661;margin-bottom:6px}
+.wm h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px;color:#f8f1e9;max-width:28ch}
+.wm h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25;margin:0 0 8px;color:#f8f1e9}
+.wm p{font-size:1rem;line-height:1.6;margin:0 0 12px;color:#f8f1e9}
+.wm .wm-dim{color:rgba(248,241,233,0.68)}
+.wm .wm-sec{padding:26px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.wm .wm-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wm .wm-steps span{font-size:.8rem;color:#f8f1e9;border:1px solid rgba(240,192,64,.18);border-radius:20px;padding:5px 10px;background:#123a5f}
+.wm .wm-card{background:#123a5f;border:1px solid rgba(240,192,64,.18);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.wm .wm-card h3{font-size:.96rem;font-weight:700;margin:0;line-height:1.3;color:#f8f1e9}
+.wm .wm-card p{font-size:.88rem;line-height:1.5;margin:0;color:rgba(255,255,255,.78)}
+.wm .wm-num{font-size:1.6rem;font-weight:800;color:#F0C040;line-height:1.15}
+.wm .wm-num-sm{font-size:1.15rem}
+.wm .wm-lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68)}
+.wm .wm-when{font-size:.78rem;color:rgba(248,241,233,0.68)}
+.wm .wm-grid{display:grid;gap:14px;margin-top:12px}
+.wm .wm-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wm .wm-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.wm .wm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wm .wm-amt-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.wm .wm-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 56px;align-items:center;gap:8px;padding:5px 0}
+.wm .wm-bar-track{height:16px;border-radius:4px;background:rgba(240,192,64,0.10)}
+.wm .wm-bar-fill{height:100%;border-radius:4px;background:rgba(240,192,64,0.55)}
+.wm .wm-bar-now{background:#F0C040}
+.wm .wm-bar-v{font-size:.88rem;font-weight:700;color:#F0C040;text-align:right}
+.wm .wm-src{font-size:.76rem !important;margin:4px 0 0 !important;line-height:1.5 !important}
+.wm .wm-src,.wm .wm-sources{color:rgba(248,241,233,0.68)}
+.wm a{color:#5b9bd5;text-decoration:underline}
+.wm a:hover{color:#7ab5e8}
+.wm .wm-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#041526;background:#f8d661;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.wm .wm-verdict{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 8px;border:1px solid;white-space:nowrap}
+.wm .wm-keep{color:#6dcc96;border-color:#6dcc96}
+.wm .wm-grow{color:#F0C040;border-color:#F0C040}
+.wm .wm-fix{color:#e8a07a;border-color:#e8a07a}
+.wm .wm-repl{color:#e8a07a;border-color:#e8a07a}
+.wm .wm-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.wm .wm-row h3{flex:1 1 220px}
+.wm .wm-side h3{color:#f8d661}
+.wm .wm-side ul{margin:0;padding:0;list-style:none}
+.wm .wm-side li{font-size:.84rem;color:#f8f1e9;line-height:1.45;padding:6px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.wm .wm-step{display:flex;gap:10px;align-items:flex-start}
+.wm .wm-step-n{flex:0 0 26px;height:26px;border-radius:13px;background:#2e6b52;color:#f8f1e9;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.wm .wm-step-w{font-size:.78rem;font-weight:700;color:#f8d661}
+.wm .wm-help{border-left:4px solid #3d8d6c}
+.wm .wm-unk h3{color:#f8d661}
+.wm .wm-foot{background:#041526;border-radius:13px;padding:20px 18px;margin-top:26px}
+.wm .wm-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
+@media(max-width:600px){.wm .wm-g2{grid-template-columns:minmax(0,1fr)}.wm{padding:20px 14px 40px}.wm .wm-crisis-n{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body>
 
@@ -243,7 +305,7 @@
 </section>
 <section class="wm-sec">
 <h2>How Bend&#x27;s resources are doing</h2>
-<p>Our Clear Haven&#x27;s reading of the public record. These are assessments, not findings against any organization.</p>
+<p>Our Clear Haven&#x27;s suggestions, based on public reports. These are assessments, not findings against any organization.</p>
 <div class="wm-grid wm-g2">
 <div class="wm-card"><div class="wm-row"><h3>Lighthouse Navigation Center (Shepherd&#x27;s House)</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Bend&#x27;s only walk-up, low-barrier shelter; 99% full in 2025</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
 <div class="wm-card"><div class="wm-row"><h3>NeighborImpact prevention and rent help</h3><span class="wm-verdict wm-grow">Grow</span></div><p>Prevented housing loss for 1,320 people in 2025. The cheapest proven tool.</p><p class="wm-src">Source: <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></p></div>
@@ -253,10 +315,10 @@
 <div class="wm-card"><div class="wm-row"><h3>Bethlehem Inn</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Shelter for adults and families with accountability rules; exploring a possible expansion in Redmond</p><p class="wm-src">Source: <a href="https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/" target="_blank" rel="noopener">KTVZ: Bethlehem Inn exploring Redmond expansion (Apr 30, 2026)</a></p></div>
 <div class="wm-card"><div class="wm-row"><h3>Housing Works vouchers</h3><span class="wm-verdict wm-keep">Keep</span></div><p>Helps over 2,000 low-income households; add landlord incentives so vouchers get used</p><p class="wm-src">Source: <a href="https://housing-works.org/home/" target="_blank" rel="noopener">Housing Works</a></p></div>
 <div class="wm-card"><div class="wm-row"><h3>Franklin Avenue Shelter</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>101% full, held 21 minors in May; replace family units before it closes</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p></div>
-<div class="wm-card"><div class="wm-row"><h3>Coordinated entry and data</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>Could become a real-time list of everyone by name with a public scoreboard</p></div>
+<div class="wm-card"><div class="wm-row"><h3>Coordinated entry and data</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>Could become one up-to-date list of every person who is homeless, by name, with the numbers published every month</p></div>
 <div class="wm-card"><div class="wm-row"><h3>County grants and Houseless Response Office</h3><span class="wm-verdict wm-fix">Needs fixing</span></div><p>Audit: no clear owner, no outcome measures; contracts could pay for results</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
 <div class="wm-card"><div class="wm-row"><h3>Juniper Ridge camp (Safe Stay Area)</h3><span class="wm-verdict wm-repl">Replace</span></div><p>192 people (Jan 9, 2026); $685,505 of $848,793 in upkeep was trash and cleanup; closes June 30, 2027</p><p class="wm-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
-<div class="wm-card"><div class="wm-row"><h3>Scattered phone lists and websites</h3><span class="wm-verdict wm-repl">Replace</span></div><p>One front door that also takes prevention requests</p></div>
+<div class="wm-card"><div class="wm-row"><h3>Scattered phone lists and websites</h3><span class="wm-verdict wm-repl">Replace</span></div><p>Replace them with one phone number and website that also takes requests for help before someone loses housing</p></div>
 </div>
 </section>
 <section class="wm-sec">
@@ -270,7 +332,7 @@
 <div class="wm-card"><h3>Finland: national Housing First</h3><p>Homelessness fell from about 8,000 to about 3,400 between 2012 and 2023. After cuts to benefits and services it rose 20% to 4,579.</p><p class="wm-src">Source: <a href="https://www.theguardian.com/society/2026/aug/23/finland-tried-to-end-homelessness-what-can-we-learn-from-its-runaway-success-and-recent-failures" target="_blank" rel="noopener">The Guardian: Finland&#x27;s Housing First (Aug 23, 2026)</a></p></div>
 <div class="wm-card"><h3>Utah: Housing First</h3><p>Claimed a 91% drop by 2015, but the gains didn&#x27;t last. Chronic homelessness rose from 906 to 1,233 in 2025.</p><p class="wm-src">Source: <a href="https://www.ksl.com/article/51446556/a-new-generation-of-leaders-take-charge-of-utahs-chronic-homelessness-crisis" target="_blank" rel="noopener">KSL: Utah chronic homelessness (Feb 23, 2026)</a></p></div>
 </div>
-<p style="margin-top:12px">The pattern: prevention works, and knowing every person by name works. Housing First works when housing and support services keep going.</p>
+<p style="margin-top:12px">What these places show: prevention works, and knowing every person by name works. Housing First works when housing and support services keep going.</p>
 </section>
 <section class="wm-sec">
 <h2>Does the money follow results?</h2>
@@ -278,14 +340,14 @@
 <div class="wm-card wm-side"><h3>What points to a gap</h3><ul><li>Funding pays for beds and salaries, not for people staying housed.</li><li>The county audit found no outcome tracking.</li><li>Oregon&#x27;s 2025 budget put about $205M into shelters and cut eviction prevention by more than $100M.</li></ul><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a> &middot; <a href="https://www.opb.org/article/2025/06/23/oregon-politics-house-bill-5011-housing-homelessness-shelters-budget/" target="_blank" rel="noopener">OPB: housing budget cuts eviction prevention (Jun 23, 2025)</a></p></div>
 <div class="wm-card wm-side"><h3>What points the other way</h3><ul><li>Local federal money tied to the count is small, under $1M a year.</li><li>When Central Oregon&#x27;s count dropped 19%, the money fell by half.</li></ul><p class="wm-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a> &middot; <a href="https://oregoncapitalchronicle.com/2026/06/30/central-oregon-sees-a-drop-in-homelessness-after-years-of-steady-rise/" target="_blank" rel="noopener">Oregon Capital Chronicle: Central Oregon drop (Jun 30, 2026)</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
 </div>
-<div class="wm-stack"><div class="wm-card"><p><b style="color:#F0C040">Our reading:</b> it&#x27;s a design question. Money mostly follows beds and emergencies, and no single office owns the result.</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div></div>
+<div class="wm-stack"><div class="wm-card"><p><b style="color:#F0C040">Our conclusion:</b> it&#x27;s a design question. Money mostly follows beds and emergencies, and no single office owns the result.</p><p class="wm-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div></div>
 </section>
 <section class="wm-sec">
 <span class="wm-tag">Our Clear Haven&#x27;s proposal, not adopted policy</span>
 <h2>Our proposal for Bend</h2>
 <div class="wm-grid wm-g2">
-<div class="wm-card"><div class="wm-step"><span class="wm-step-n">1</span><div><div class="wm-step-w">Now to March 2027</div><p>Publish one monthly scoreboard: people homeless by name, new inflow, exits to housing, returns, evictions stopped, and dollars by source and provider.</p></div></div></div>
-<div class="wm-card"><div class="wm-step"><span class="wm-step-n">2</span><div><div class="wm-step-w">Now to March 2027</div><p>One prevention front door: flexible help for rent, deposits, car repair or a utility bill, decided within 72 hours.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">1</span><div><div class="wm-step-w">Now to March 2027</div><p>Publish one monthly public report: people homeless by name, new inflow, exits to housing, returns, evictions stopped, and dollars by source and provider.</p></div></div></div>
+<div class="wm-card"><div class="wm-step"><span class="wm-step-n">2</span><div><div class="wm-step-w">Now to March 2027</div><p>One phone number and web form for help before losing housing: flexible help for rent, deposits, car repair or a utility bill, decided within 72 hours.</p></div></div></div>
 <div class="wm-card"><div class="wm-step"><span class="wm-step-n">3</span><div><div class="wm-step-w">By June 30, 2027</div><p>Close Juniper Ridge without scattering people: everyone gets a name, a case manager and a housing plan.</p></div></div></div>
 <div class="wm-card"><div class="wm-step"><span class="wm-step-n">4</span><div><div class="wm-step-w">2027 contracts</div><p>Pay for results: a base amount plus a bonus for each person still housed 12 months later, with results published.</p></div></div></div>
 <div class="wm-card"><div class="wm-step"><span class="wm-step-n">5</span><div><div class="wm-step-w">2027 to 2030</div><p>Build the way out: permanent supportive housing, more homes, and a landlord fund so vouchers get used.</p></div></div></div>

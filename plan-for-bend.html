@@ -50,6 +50,70 @@
 .src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
 @media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
 </style>
+
+<style>
+/* REQ-1214-06. Every rule is scoped to .pb so nothing leaks to other pages. Colors copied from the live site. */
+.pb{background:#092947;color:#f8f1e9;font-family:'Segoe UI',system-ui,sans-serif;padding:24px 20px 48px}
+.pb *{box-sizing:border-box}
+.pb .pb-wrap{max-width:960px;margin:0 auto}
+.pb .pb-crisis{background:#9b2020;border-radius:10px;padding:12px 20px;margin:0 auto 18px;max-width:640px;text-align:center}
+.pb .pb-crisis-t{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:6px}
+.pb .pb-crisis-n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.pb .pb-crisis-i{display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem}
+.pb .pb-crisis-i a{color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+.pb .pb-crisis-i a:hover{text-decoration:underline}
+.pb .pb-crisis-i span{font-size:.75rem;opacity:.8}
+.pb .pb-kicker{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f8d661;margin-bottom:6px}
+.pb h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px;color:#f8f1e9;max-width:28ch}
+.pb h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25;margin:0 0 8px;color:#f8f1e9}
+.pb h3{color:#f8f1e9}
+.pb p{font-size:1rem;line-height:1.6;margin:0 0 12px;color:#f8f1e9}
+.pb .pb-dim{color:rgba(248,241,233,0.68)}
+.pb .pb-sec{padding:26px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.pb .pb-card{background:#123a5f;border:1px solid rgba(240,192,64,.18);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pb .pb-card h3{font-size:.96rem;font-weight:700;margin:0;line-height:1.3;color:#f8f1e9}
+.pb .pb-card p{font-size:.88rem;line-height:1.5;margin:0;color:rgba(255,255,255,.78)}
+.pb .pb-num{font-size:1.6rem;font-weight:800;color:#F0C040;line-height:1.15}
+.pb .pb-num-sm{font-size:1.15rem}
+.pb .pb-phone{font-size:1.15rem;font-weight:800;color:#F0C040 !important;text-decoration:none !important}
+.pb .pb-lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68)}
+.pb .pb-when{font-size:.78rem;color:rgba(248,241,233,0.68)}
+.pb .pb-grid{display:grid;gap:14px;margin-top:12px}
+.pb .pb-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pb .pb-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pb .pb-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.pb .pb-src{font-size:.76rem !important;margin:4px 0 0 !important;line-height:1.5 !important}
+.pb .pb-src,.pb .pb-sources{color:rgba(248,241,233,0.68)}
+.pb a{color:#5b9bd5;text-decoration:underline}
+.pb a:hover{color:#7ab5e8}
+.pb .pb-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#041526;background:#f8d661;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.pb .pb-status{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 8px;border:1px solid}
+.pb .pb-keep{color:#6dcc96;border-color:#6dcc96}
+.pb .pb-grow{color:#F0C040;border-color:#F0C040}
+.pb .pb-fix{color:#e8a07a;border-color:#e8a07a}
+.pb .pb-repl{color:#c4a8f0;border-color:#c4a8f0}
+.pb .pb-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.pb .pb-row h3{flex:1 1 220px}
+.pb .pb-fields{margin:4px 0 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 10px}
+.pb .pb-fields dt{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68);padding-top:5px;border-top:1px solid rgba(248,241,233,0.12)}
+.pb .pb-fields dd{margin:0;font-size:.86rem;line-height:1.45;color:#f8f1e9;padding-top:4px;border-top:1px solid rgba(248,241,233,0.12)}
+.pb .pb-fields dd a{color:#F0C040;font-weight:700;text-decoration:none}
+.pb .pb-know{border-left:3px solid #f8d661;padding:6px 10px;margin-top:4px}
+.pb .pb-know b{color:#f8d661}
+.pb .pb-side h3{color:#f8d661}
+.pb .pb-list{margin:0;padding:0;list-style:none}
+.pb .pb-list li{font-size:.88rem;color:#f8f1e9;line-height:1.45;padding:6px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.pb .pb-step{display:flex;gap:10px;align-items:flex-start}
+.pb .pb-step-n{flex:0 0 26px;height:26px;border-radius:13px;background:#2e6b52;color:#f8f1e9;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.pb .pb-step-w{font-size:.78rem;font-weight:700;color:#f8d661}
+.pb .pb-step-t{font-size:.95rem;font-weight:700;color:#f8f1e9;line-height:1.35;padding-top:3px}
+.pb .pb-help{border-left:4px solid #3d8d6c}
+.pb .pb-jump{color:#f8f1e9 !important;text-decoration:none !important}
+.pb .pb-foot{background:#041526;border-radius:13px;padding:20px 18px;margin-top:26px}
+.pb .pb-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
+.pb .pb-grp{font-size:.8rem;font-weight:700;color:#f8d661;margin:14px 0 0}
+@media(max-width:600px){.pb .pb-g2,.pb .pb-g3{grid-template-columns:minmax(0,1fr)}.pb{padding:20px 14px 40px}.pb .pb-crisis-n{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body>
 
@@ -91,43 +155,45 @@
 </nav>
 <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
 
-<main>
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">&#9679; December 13, 2026 report</span>
-    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">The Plan for Bend</h1>
-  </div>
-</section>
-
-<section><div class="wrap">
-  <div class="call"><p><strong>Dates and targets are proposals, not adopted policy.</strong></p></div>
-  <ul class="steps"><li><strong>Now to March 2027: publish one scoreboard</strong><br>Each month: people homeless by name, new inflow, exits to housing, returns within 12 months, evictions stopped, and dollars by source and provider. The county audit already asked for this.</li><li><strong>Now to March 2027: one prevention front door</strong><br>One phone number and web form. Flexible cash for rent, deposits, car repair or a utility bill, decided within 72 hours, aimed at the lowest-income households. Protect prevention money in the 2027 legislative session.</li><li><strong>By June 30, 2027: close Juniper Ridge without scattering people</strong><br>Every person there gets a name, a case manager and a housing plan. Move people into villages, safe parking or a managed campground (about $1M in year one for about 70 people) instead of letting them scatter.</li><li><strong>2027 contracts: pay for results</strong><br>New contracts pay providers a base amount plus a bonus for each person housed 12 months later, and publish each provider's results.</li><li><strong>2027 to 2030: build the way out</strong><br>Permanent supportive housing at Juniper Ridge (about 50 units, roughly $21M on the City's numbers), Bend's goal of 3,942 permits (1,760 issued so far), and a landlord fund so vouchers get used.</li><li><strong>Goals to aim for</strong><br>Functional zero for veterans by 2028, then chronic homelessness by 2030, with first-time homelessness cut in half from 1,390 a year.</li></ul>
-  <p class="plain" style="margin-top:14px">City cost and permit figures in the 2027 to 2030 step are <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">the City of Bend's January 2026 cost figures</a>. The audit request is the <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">October 2026 houselessness response audit</a>. First-time homelessness of 1,390 a year is the <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">2024 HUD measure</a>.</p>
+<div class="pb">
+<div class="pb-wrap">
+<div class="pb-crisis">
+<span class="pb-crisis-t">&#9888; Crisis or Emergency? Get Help Now</span>
+<div class="pb-crisis-n">
+<div class="pb-crisis-i"><a href="tel:988">988</a><span>Mental Health Crisis</span></div>
+<div class="pb-crisis-i"><a href="tel:911">911</a><span>Life Emergency</span></div>
+<div class="pb-crisis-i"><a href="tel:211">211</a><span>All Needs &middot; M&ndash;F 8&ndash;6</span></div>
+<div class="pb-crisis-i"><a href="tel:5413897021">541-389-7021</a><span>Domestic Violence</span></div>
+</div>
+</div>
+<span class="pb-tag">Our Clear Haven&#x27;s proposal, not adopted policy</span>
+<span class="pb-kicker">Our Plan for Bend</span>
+<h1>Six steps Our Clear Haven proposes for Bend.</h1>
+<p>This page sets out six steps Our Clear Haven proposes to make homelessness in Bend rare and short. None of them has been adopted by the City of Bend, Deschutes County or the State of Oregon. The dates and targets are Our Clear Haven&#x27;s proposals.</p>
+<div class="pb-grid pb-g2">
+<div class="pb-card"><div class="pb-step"><span class="pb-step-n">1</span><div><div class="pb-step-w">Now to March 2027</div><h3>Publish one monthly public report</h3></div></div><p>Each month: people homeless by name, new people becoming homeless, exits to housing, returns within 12 months, evictions stopped, and dollars by source and provider. The county audit already asked for clearer ownership and outcome measures.</p><p class="pb-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="pb-card"><div class="pb-step"><span class="pb-step-n">2</span><div><div class="pb-step-w">Now to March 2027</div><h3>One phone number and web form for help before losing housing</h3></div></div><p>Flexible help for rent, deposits, car repair or a utility bill, decided within 72 hours, aimed at the lowest-income households. Protect prevention money in the 2027 legislative session.</p><p class="pb-src">Source: <a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a> &middot; <a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></p></div>
+<div class="pb-card"><div class="pb-step"><span class="pb-step-n">3</span><div><div class="pb-step-w">By June 30, 2027</div><h3>Close Juniper Ridge without scattering people</h3></div></div><p>Every person there gets a name, a case manager and a housing plan. Move people into villages, safe parking or a managed campground. The City estimates a managed campground for about 70 people would cost $1,000,000 or more in the first year.</p><p class="pb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="pb-card"><div class="pb-step"><span class="pb-step-n">4</span><div><div class="pb-step-w">2027 contracts</div><h3>Pay for results</h3></div></div><p>New contracts pay providers a base amount plus a bonus for each person still housed 12 months later, and publish each provider's results.</p><p class="pb-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="pb-card"><div class="pb-step"><span class="pb-step-n">5</span><div><div class="pb-step-w">2027 to 2030</div><h3>Build permanent housing</h3></div></div><p>Permanent supportive housing at Juniper Ridge (the City lists 50 units, $21M total), more homes (Bend's goal of permits for 3,942 housing units, 1,760 issued since July 1, 2025), and a landlord fund so vouchers get used.</p><p class="pb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></p></div>
+<div class="pb-card"><div class="pb-step"><span class="pb-step-n">6</span><div><div class="pb-step-w">Goals</div><h3>Set goals and measure them</h3></div></div><p>Functional zero for veterans by 2028, then chronic homelessness by 2030, and first-time homelessness cut in half from 1,390 a year.</p><p class="pb-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a> &middot; <a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></p></div>
+</div>
+<p class="pb-dim" style="margin-top:10px">Our Clear Haven&#x27;s proposal, not adopted policy. Dates and targets are Our Clear Haven&#x27;s proposals.</p>
+<section class="pb-sec"><h2>Why these steps</h2><div class="pb-grid pb-g2">
+<div class="pb-card pb-side"><h3>Prevention keeps people housed.</h3><p>NeighborImpact's rent and prevention help kept 1,320 people from losing housing in 2025. In Chicago and Santa Clara, people who got emergency help were far less likely to be homeless months later.</p><p class="pb-src">Source: <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a> &middot; <a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a> &middot; <a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></p></div>
+<div class="pb-card pb-side"><h3>Results are not measured now.</h3><p>The county's auditor found in October 2026 that the county had spent about $25 million from FY2021 to FY2026. Of 16 awards sampled, 1 had a documented review, and none included program-level reporting.</p><p class="pb-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+<div class="pb-card pb-side"><h3>More people become homeless each year.</h3><p>In the region, 1,390 people were homeless for the first time in 2024, up from 533 in 2020.</p><p class="pb-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
+<div class="pb-card pb-side"><h3>Fewer people leave for a permanent home.</h3><p>The share leaving shelter or rehousing for a permanent home fell from 32.8% in 2020 to 20.7% in 2024.</p><p class="pb-src">Source: <a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></p></div>
 </div></section>
-<section class="sec-panel"><div class="wrap">
-  <div class="eyebrow">Where OCH fits</div>
-  <p class="plain">Our Clear Haven already has a no-login Resource Vault of 27 Central Oregon resources in English and Spanish, with addresses, phone numbers and hours. Crystal Clear App is planned to work offline. The Dual Board's rule, "the record stays visible," is the same transparency the county lacks. The list is the <a href="resources.html">Resource Vault</a>.</p>
-  <div class="two">
-    <div class="side pro"><h3>Strengths</h3><ul>
-      <li>Built by someone who has lived through it: one calm place with no wrong door</li>
-      <li>No ads, no data selling, no login; works for people with patchy phones</li>
-      <li>Already lists shelter intake rules like referral-only and call-in days</li>
-    </ul></div>
-    <div class="side con"><h3>Gaps to close</h3><ul>
-      <li>Still a preview, with launch planned for 2027 and only 27 listings</li>
-      <li>No live bed availability and no way to ask for help through it yet</li>
-      <li>Not a nonprofit yet and no fiscal sponsor, so agencies and grant funders can't easily partner</li>
-    </ul></div>
-  </div>
-  <ol class="plain" style="margin-top:18px">
-    <li>Public scoreboard: an OCH page that tracks the numbers above from public reports (count, HUD measures, county and city spending). It's low-cost and nobody else is doing it.</li>
-    <li>Prevention request portal: a short plain-language form that sends someone facing eviction straight to NeighborImpact or legal aid, built with them so personal data goes only where it should.</li>
-    <li>Live navigator: add shelter openings and intake windows from providers, so a person learns tonight's real options in one step.</li>
-    <li>Get a fiscal sponsor or form a nonprofit so the county, the city or the Homeless Leadership Coalition can fund and adopt the tool.</li>
-  </ol>
-</div></section>
-
-</main>
+<div class="pb-stack"><div class="pb-card pb-help"><p><b>Other pages:</b> <a href="get-help-now.html">Get Help Now</a> &middot; <a href="resources.html">Resource Guide</a> &middot; <a href="where-the-money-goes.html">Where the Money Goes</a> &middot; <a href="resources-bend.html">Bend's Resources</a> &middot; <a href="what-works.html">What Has Worked Elsewhere</a> &middot; <a href="sources.html">Sources</a></p></div></div>
+<div class="pb-foot">
+<p><b>Espa&ntilde;ol:</b> ES pending review.</p>
+<span class="pb-lbl">Sources</span>
+<ul class="pb-sources"><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></li><li><a href="https://leo.nd.edu/news/homeless-prevention-call-center/" target="_blank" rel="noopener">Notre Dame LEO: Chicago prevention call center</a></li><li><a href="https://destinationhomesv.org/news/2023/08/02/new-6-year-randomized-control-trial-prevention-is-a-proven-solution-to-keeping-families-from-becoming-homeless/" target="_blank" rel="noopener">Destination: Home: Santa Clara prevention trial (Aug 2, 2023)</a></li><li><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></li><li><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></li><li><a href="https://bendoregon.gov/news/point-in-time-count-shows-16-drop-in-homelessness-in-bend/" target="_blank" rel="noopener">City of Bend: 2026 Point in Time Count (May 13, 2026)</a></li><li><a href="https://files.hudexchange.info/reports/published/CoC_Perf_CoC_OR-503-2024_OR_2024.pdf" target="_blank" rel="noopener">HUD: OR-503 CoC performance profile 2024</a></li><li><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></li><li><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></li></ul>
+<p class="pb-dim" style="margin-top:12px;font-size:.8rem">Last checked: Dec 2026. Figures are as published by each source on the date shown. Hours and programs change, so call ahead.</p>
+</div>
+</div>
+</div>
 
 <section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
 <footer>

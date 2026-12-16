@@ -50,6 +50,70 @@
 .src-meta{display:block;color:var(--cream-dim);font-size:13px;margin-top:2px}
 @media(max-width:800px){.counts,.two{grid-template-columns:1fr 1fr}.counts{grid-template-columns:1fr 1fr 1fr}}
 </style>
+
+<style>
+/* REQ-1214-06. Every rule is scoped to .rb so nothing leaks to other pages. Colors copied from the live site. */
+.rb{background:#092947;color:#f8f1e9;font-family:'Segoe UI',system-ui,sans-serif;padding:24px 20px 48px}
+.rb *{box-sizing:border-box}
+.rb .rb-wrap{max-width:960px;margin:0 auto}
+.rb .rb-crisis{background:#9b2020;border-radius:10px;padding:12px 20px;margin:0 auto 18px;max-width:640px;text-align:center}
+.rb .rb-crisis-t{display:block;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:6px}
+.rb .rb-crisis-n{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.rb .rb-crisis-i{display:flex;align-items:center;gap:6px;color:#fff;font-size:.86rem}
+.rb .rb-crisis-i a{color:#fff;font-weight:800;font-size:1rem;text-decoration:none}
+.rb .rb-crisis-i a:hover{text-decoration:underline}
+.rb .rb-crisis-i span{font-size:.75rem;opacity:.8}
+.rb .rb-kicker{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f8d661;margin-bottom:6px}
+.rb h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 12px;color:#f8f1e9;max-width:28ch}
+.rb h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25;margin:0 0 8px;color:#f8f1e9}
+.rb h3{color:#f8f1e9}
+.rb p{font-size:1rem;line-height:1.6;margin:0 0 12px;color:#f8f1e9}
+.rb .rb-dim{color:rgba(248,241,233,0.68)}
+.rb .rb-sec{padding:26px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.rb .rb-card{background:#123a5f;border:1px solid rgba(240,192,64,.18);border-radius:13px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.rb .rb-card h3{font-size:.96rem;font-weight:700;margin:0;line-height:1.3;color:#f8f1e9}
+.rb .rb-card p{font-size:.88rem;line-height:1.5;margin:0;color:rgba(255,255,255,.78)}
+.rb .rb-num{font-size:1.6rem;font-weight:800;color:#F0C040;line-height:1.15}
+.rb .rb-num-sm{font-size:1.15rem}
+.rb .rb-phone{font-size:1.15rem;font-weight:800;color:#F0C040 !important;text-decoration:none !important}
+.rb .rb-lbl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68)}
+.rb .rb-when{font-size:.78rem;color:rgba(248,241,233,0.68)}
+.rb .rb-grid{display:grid;gap:14px;margin-top:12px}
+.rb .rb-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rb .rb-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rb .rb-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.rb .rb-src{font-size:.76rem !important;margin:4px 0 0 !important;line-height:1.5 !important}
+.rb .rb-src,.rb .rb-sources{color:rgba(248,241,233,0.68)}
+.rb a{color:#5b9bd5;text-decoration:underline}
+.rb a:hover{color:#7ab5e8}
+.rb .rb-tag{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#041526;background:#f8d661;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.rb .rb-status{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:20px;padding:3px 8px;border:1px solid}
+.rb .rb-keep{color:#6dcc96;border-color:#6dcc96}
+.rb .rb-grow{color:#F0C040;border-color:#F0C040}
+.rb .rb-fix{color:#e8a07a;border-color:#e8a07a}
+.rb .rb-repl{color:#c4a8f0;border-color:#c4a8f0}
+.rb .rb-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.rb .rb-row h3{flex:1 1 220px}
+.rb .rb-fields{margin:4px 0 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 10px}
+.rb .rb-fields dt{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(248,241,233,0.68);padding-top:5px;border-top:1px solid rgba(248,241,233,0.12)}
+.rb .rb-fields dd{margin:0;font-size:.86rem;line-height:1.45;color:#f8f1e9;padding-top:4px;border-top:1px solid rgba(248,241,233,0.12)}
+.rb .rb-fields dd a{color:#F0C040;font-weight:700;text-decoration:none}
+.rb .rb-know{border-left:3px solid #f8d661;padding:6px 10px;margin-top:4px}
+.rb .rb-know b{color:#f8d661}
+.rb .rb-side h3{color:#f8d661}
+.rb .rb-list{margin:0;padding:0;list-style:none}
+.rb .rb-list li{font-size:.88rem;color:#f8f1e9;line-height:1.45;padding:6px 0;border-top:1px solid rgba(248,241,233,0.12)}
+.rb .rb-step{display:flex;gap:10px;align-items:flex-start}
+.rb .rb-step-n{flex:0 0 26px;height:26px;border-radius:13px;background:#2e6b52;color:#f8f1e9;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.rb .rb-step-w{font-size:.78rem;font-weight:700;color:#f8d661}
+.rb .rb-step-t{font-size:.95rem;font-weight:700;color:#f8f1e9;line-height:1.35;padding-top:3px}
+.rb .rb-help{border-left:4px solid #3d8d6c}
+.rb .rb-jump{color:#f8f1e9 !important;text-decoration:none !important}
+.rb .rb-foot{background:#041526;border-radius:13px;padding:20px 18px;margin-top:26px}
+.rb .rb-sources{margin:6px 0 0;padding-left:18px;font-size:.8rem;line-height:1.7}
+.rb .rb-grp{font-size:.8rem;font-weight:700;color:#f8d661;margin:14px 0 0}
+@media(max-width:600px){.rb .rb-g2,.rb .rb-g3{grid-template-columns:minmax(0,1fr)}.rb{padding:20px 14px 40px}.rb .rb-crisis-n{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body>
 
@@ -91,21 +155,50 @@
 </nav>
 <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">ESP</button>
 
-<main>
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">&#9679; December 13, 2026 report</span>
-    <h1 style="font-size:clamp(26px,3.4vw,38px);max-width:22ch">Resources in Bend</h1>
-  </div>
-</section>
-
-<section><div class="wrap">
-  <p class="plain">Bend's resources: keep, fix or replace. Addresses and phones for the current list stay on the <a href="resources.html">Resource Vault</a>.</p>
-  <div class="table-wrap"><table class="rpt"><thead><tr><th>Resource</th><th>Verdict</th><th>Why</th></tr></thead><tbody><tr><td>Lighthouse Navigation Center (Shepherd's House)</td><td><span class="verdict keep">Keep</span></td><td>Bend's only walk-up, low-barrier shelter; 99% full in 2025</td></tr><tr><td>NeighborImpact prevention and rent help</td><td><span class="verdict expand">Expand</span></td><td><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">Prevented housing loss for 1,320 people in 2025. The cheapest proven tool.</a></td></tr><tr><td>Safe parking (Mountain View CD)</td><td><span class="verdict expand">Expand</span></td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,400 a month per space, many working people; at risk from cuts</a></td></tr><tr><td>Central Oregon Villages (outdoor units)</td><td><span class="verdict keep">Keep</span></td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">$1,275 a month per unit; left out of 2026 state shelter funding</a></td></tr><tr><td>Stepping Stone Shelter (NeighborImpact)</td><td><span class="verdict keep">Keep</span></td><td>Private rooms; can take families if Franklin closes</td></tr><tr><td>Bethlehem Inn</td><td><span class="verdict keep">Keep</span></td><td>Shelter for adults and families with accountability rules; expanding toward Redmond</td></tr><tr><td>Housing Works vouchers</td><td><span class="verdict keep">Keep</span></td><td>Rent help for over 2,000 households; add landlord incentives so vouchers get used</td></tr><tr><td>Franklin Avenue Shelter</td><td><span class="verdict fix">Fix</span></td><td>101% full, held 21 minors in May; replace family units before it closes</td></tr><tr><td>Coordinated entry and data (HLC)</td><td><span class="verdict fix">Fix</span></td><td>Make it a real-time list of everyone by name with a public scoreboard</td></tr><tr><td>County grants and Houseless Response Office</td><td><span class="verdict fix">Fix</span></td><td><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Audit: no clear owner, no outcome measures; contracts should pay for results</a></td></tr><tr><td>Juniper Ridge camp (Safe Stay Area)</td><td><span class="verdict replace">Replace</span></td><td><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">About 190 people; mostly paying for cleanup; closes June 30, 2027</a></td></tr><tr><td>Scattered phone lists and websites</td><td><span class="verdict replace">Replace</span></td><td>One front door that also takes prevention requests</td></tr></tbody></table></div>
-  <p class="plain" style="margin-top:16px">The prevention front door is on <a href="get-help-now.html">Get Help Now</a>.</p>
+<div class="rb">
+<div class="rb-wrap">
+<div class="rb-crisis">
+<span class="rb-crisis-t">&#9888; Crisis or Emergency? Get Help Now</span>
+<div class="rb-crisis-n">
+<div class="rb-crisis-i"><a href="tel:988">988</a><span>Mental Health Crisis</span></div>
+<div class="rb-crisis-i"><a href="tel:911">911</a><span>Life Emergency</span></div>
+<div class="rb-crisis-i"><a href="tel:211">211</a><span>All Needs &middot; M&ndash;F 8&ndash;6</span></div>
+<div class="rb-crisis-i"><a href="tel:5413897021">541-389-7021</a><span>Domestic Violence</span></div>
+</div>
+</div>
+<span class="rb-kicker">Bend&#x27;s Resources</span>
+<h1>Bend&#x27;s shelters and programs: keep, grow, needs fixing or replace.</h1>
+<p>This page lists the main shelters, programs and services for people who are homeless or close to it in Bend. For each one it says whether Our Clear Haven thinks it should be kept, grown, fixed or replaced, and why. The Keep, Grow, Needs fixing and Replace labels are Our Clear Haven&#x27;s suggestions, not decisions by the City or County.</p>
+<p class="rb-dim">If you need help yourself, start with <a href="get-help-now.html">Get Help Now</a> or the <a href="resources.html">Resource Guide</a>.</p>
+<section class="rb-sec"><h2>Keep: working and worth keeping</h2><div class="rb-stack">
+<div class="rb-card"><div class="rb-row"><h3>Lighthouse Navigation Center (Shepherd's House)</h3><span class="rb-status rb-keep">Keep</span></div><p>Bend's only walk-up, low-barrier shelter; 99% full in 2025.</p><p class="rb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Central Oregon Villages (outdoor units)</h3><span class="rb-status rb-keep">Keep</span></div><p>$1,275 a month per unit; left out of 2026 state shelter funding.</p><p class="rb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Stepping Stone Shelter (NeighborImpact)</h3><span class="rb-status rb-keep">Keep</span></div><p>A 28-unit low-barrier program in a converted motel; may be able to take families if Franklin closes.</p><p class="rb-src">Source: <a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">City of Bend: city-supported shelters and services</a> &middot; <a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Bethlehem Inn</h3><span class="rb-status rb-keep">Keep</span></div><p>Shelter for adults and families with accountability rules; exploring a possible expansion in Redmond.</p><p class="rb-src">Source: <a href="https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/" target="_blank" rel="noopener">KTVZ: Bethlehem Inn exploring Redmond expansion (Apr 30, 2026)</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Housing Works vouchers</h3><span class="rb-status rb-keep">Keep</span></div><p>Helps over 2,000 low-income households; add landlord incentives so vouchers get used.</p><p class="rb-src">Source: <a href="https://housing-works.org/home/" target="_blank" rel="noopener">Housing Works</a></p></div>
 </div></section>
-
-</main>
+<section class="rb-sec"><h2>Grow: worth more support</h2><div class="rb-grid rb-g2">
+<div class="rb-card"><div class="rb-row"><h3>NeighborImpact prevention and rent help</h3><span class="rb-status rb-grow">Grow</span></div><p>Prevented housing loss for 1,320 people in 2025. Fast, flexible help before someone loses housing is the cheapest tool the research shows works.</p><p class="rb-src">Source: <a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Safe parking (Mountain View CD)</h3><span class="rb-status rb-grow">Grow</span></div><p>$1,400 a month per space; at risk from cuts.</p><p class="rb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+</div></section>
+<section class="rb-sec"><h2>Needs fixing: useful, but has problems to fix</h2><div class="rb-stack">
+<div class="rb-card"><div class="rb-row"><h3>Franklin Avenue Shelter</h3><span class="rb-status rb-fix">Needs fixing</span></div><p>101% full, held 21 minors in May; replace family units before it closes.</p><p class="rb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Coordinated entry and data</h3><span class="rb-status rb-fix">Needs fixing</span></div><p>Could become one up-to-date list of every person who is homeless, by name, with the numbers published every month.</p><p class="rb-src">Source: <a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>County grants and Houseless Response Office</h3><span class="rb-status rb-fix">Needs fixing</span></div><p>The county audit found no clear owner and no outcome measures. Contracts could pay for results.</p><p class="rb-src">Source: <a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></p></div>
+</div></section>
+<section class="rb-sec"><h2>Replace: should be replaced with something better</h2><div class="rb-grid rb-g2">
+<div class="rb-card"><div class="rb-row"><h3>Juniper Ridge camp (Safe Stay Area)</h3><span class="rb-status rb-repl">Replace</span></div><p>192 people (Jan 9, 2026); $685,505 of $848,793 in upkeep was trash and cleanup; closes June 30, 2027.</p><p class="rb-src">Source: <a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a> &middot; <a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></p></div>
+<div class="rb-card"><div class="rb-row"><h3>Scattered phone lists and websites</h3><span class="rb-status rb-repl">Replace</span></div><p>Replace them with one phone number and website that also takes requests for help before someone loses housing.</p></div>
+</div></section>
+<div class="rb-stack"><div class="rb-card rb-help"><p><b>Other pages:</b> <a href="get-help-now.html">Get Help Now</a> &middot; <a href="resources.html">Resource Guide</a> &middot; <a href="where-the-money-goes.html">Where the Money Goes</a> &middot; <a href="what-works.html">What Has Worked Elsewhere</a> &middot; <a href="plan-for-bend.html">Our Plan for Bend</a> &middot; <a href="sources.html">Sources</a></p></div></div>
+<div class="rb-foot">
+<p><b>Espa&ntilde;ol:</b> ES pending review.</p>
+<span class="rb-lbl">Sources</span>
+<ul class="rb-sources"><li><a href="https://bendoregon.gov/wp-content/uploads/2026/04/Presentations-Combined.pdf" target="_blank" rel="noopener">City of Bend: TSSA update and shelter cost figures</a></li><li><a href="https://www.bendsource.com/uncategorized/homeless-shelter-funding-cliff-looms-for-bend-central-oregon/" target="_blank" rel="noopener">The Source Weekly: shelter funding cliff (Jul 28, 2026)</a></li><li><a href="https://www.bendoregon.gov/government/departments/housing/houselessness-solutions/city-supported-shelters-and-services" target="_blank" rel="noopener">City of Bend: city-supported shelters and services</a></li><li><a href="https://bendbulletin.com/2026/07/20/editorial-bend-faces-reductions-in-homeless-services/" target="_blank" rel="noopener">The Bulletin editorial (Jul 20, 2026)</a></li><li><a href="https://ktvz.com/community/21-cares-for-kids/2026/04/30/bethlehem-inn-exploring-redmond-expansion-as-family-shelter-need-grows-in-central-oregon/" target="_blank" rel="noopener">KTVZ: Bethlehem Inn exploring Redmond expansion (Apr 30, 2026)</a></li><li><a href="https://housing-works.org/home/" target="_blank" rel="noopener">Housing Works</a></li><li><a href="https://www.neighborimpact.org/neighborimpact-points-to-prevention-as-central-oregon-homeless-count-falls-19-1-percent/" target="_blank" rel="noopener">NeighborImpact: prevention (May 14, 2026)</a></li><li><a href="https://community.solutions/stories/case-study-rockford-illinois-reaches-and-sustains-functional-zero-for-veteran-and-chronic-homelessness/" target="_blank" rel="noopener">Community Solutions: Rockford case study</a></li><li><a href="https://www.deschutescounty.gov/DocumentCenter/View/8955/Houseless-Report-PUBLISHED-10-13-26pdf" target="_blank" rel="noopener">Deschutes County Internal Auditor: houselessness response audit (Oct 2026)</a></li></ul>
+<p class="rb-dim" style="margin-top:12px;font-size:.8rem">Last checked: Dec 2026. Figures are as published by each source on the date shown. Hours and programs change, so call ahead.</p>
+</div>
+</div>
+</div>
 
 <section class="logo-divider"><img src="logo-stacked-footer.png" alt="Our Clear Haven"></section>
 <footer>
